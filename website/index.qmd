@@ -1,0 +1,41 @@
+
+---
+title: "Comparative Analysis of Cloud and Edge AI"
+subtitle: "A bibliometric study of real-time image classification research"
+---
+
+## Project overview
+
+Artificial Intelligence (AI) is increasingly used for image classification and other computer vision tasks. Traditionally, these applications rely on cloud infrastructure for computational processing. However, Edge AI enables AI models to run closer to where data is generated, potentially reducing latency and dependence on network connectivity.
+
+This research examines the relationship between cloud computing and edge computing in AI-based image classification, with particular attention to real-time applications.
+
+The project includes a bibliometric analysis of scientific publications retrieved from Scopus. Two datasets are considered: a broad dataset covering the wider research area and a focused dataset targeting publications more directly related to image classification and computer vision.
+
+## Research objectives
+
+The main objectives are:
+
+1. Analyze the scientific production and publication trends in Cloud and Edge AI.
+2. Identify the most productive authors, countries, and scientific sources.
+3. Examine the most frequently occurring author keywords and research topics.
+4. Identify influential publications based on citation metrics.
+5. Compare the broad and focused datasets to understand how research trends differ.
+6. Establish a foundation for a comparative investigation of cloud-based and edge-based AI for real-time image classification.
+
+## Research approach
+
+The research follows a reproducible bibliometric workflow using:
+
+- **Scopus** — scientific literature retrieval.
+- **R** — data processing and statistical analysis.
+- **Bibliometrix** — bibliometric analysis.
+- **Quarto** — documentation and website generation.
+- **renv** — R package environment management.
+- **Git and GitHub** — version control and project sharing.
+
+All analysis scripts and generated results are organized within the project repository.
+
+## Website structure
+
+Use the navigation bar to explore the research methodology, bibliometric results, and reproducibility information.

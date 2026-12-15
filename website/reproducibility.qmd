@@ -1,0 +1,98 @@
+
+---
+title: "Reproducibility"
+---
+
+## Overview
+
+This project follows a reproducible research workflow. Data processing, bibliometric analysis, and visualization are implemented using R scripts.
+
+The project structure separates source data, analysis scripts, generated results, and documentation.
+
+## Project structure
+
+The main project directories are organized as follows:
+
+```text
+cloud-edge-ai-research/
+├── data/
+│   ├── scopus_broad.csv
+│   └── scopus_focused.csv
+├── scripts/
+│   ├── 01_import_data.R
+│   ├── 02_data_quality.R
+│   ├── 03_dataset_comparison.R
+│   ├── 04_export_validation.R
+│   ├── 05_bibliometric_analysis.R
+│   ├── 06_export_bibliometric_tables.R
+│   └── 07_generate_figures.R
+├── results/
+│   ├── tables/
+│   ├── figures/
+│   ├── broad_bibliometric_results.rds
+│   └── focused_bibliometric_results.rds
+├── documentation/
+├── website/
+├── renv.lock
+└── setup.R
+```
+
+## Software and dependencies
+
+The analysis uses the following tools:
+
+| Tool | Purpose |
+|---|---|
+| R | Data processing and analysis |
+| Bibliometrix | Bibliometric analysis |
+| Tidyverse | Data manipulation and visualization |
+| Quarto | Research documentation and website |
+| renv | R package dependency management |
+| Git | Version control |
+
+The `renv.lock` file records the R package environment used by the project.
+
+## Reproducing the analysis
+
+To reproduce the analysis on another computer:
+
+1. Install R and Quarto.
+2. Obtain the project repository.
+3. Open the project in RStudio or Positron.
+4. Restore the package environment using `renv`.
+5. Ensure the Scopus CSV files are available in the `data/` directory.
+6. Execute the R scripts in numerical order.
+
+To restore the R environment, run:
+
+```r
+renv::restore()
+```
+
+To execute an individual analysis script, run:
+
+```r
+source("scripts/01_import_data.R")
+```
+
+Continue with the remaining scripts in numerical order.
+
+## Generated outputs
+
+The analysis produces:
+
+- Dataset validation and comparison tables.
+- Bibliometric summary tables.
+- Publication and citation statistics.
+- Graphical visualizations of research trends.
+- RDS files containing Bibliometrix analysis objects.
+
+Generated outputs are stored in the `results/` directory.
+
+## Version control and project sharing
+
+Git is used to track changes to the analysis scripts, documentation, and website.
+
+The project is intended to be published in a GitHub repository, allowing the research workflow and its documentation to be inspected and reproduced.
+
+Access to the original Scopus exports may be subject to database licensing and redistribution restrictions. Therefore, the availability of raw data must be considered separately from the availability of scripts and analysis outputs.

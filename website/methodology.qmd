@@ -1,0 +1,168 @@
+
+---
+title: "Research Methodology"
+---
+
+## Research design
+
+This study uses a bibliometric research approach to examine scientific publications related to Cloud AI, Edge AI, and real-time image classification.
+
+The analysis is based on bibliographic metadata retrieved from the Scopus database. Two datasets were prepared to examine the research area at different levels of specificity.
+
+## Data source
+
+Scopus was selected as the bibliographic data source. The exported records contain metadata such as:
+
+- Authors and publication titles
+- Publication year
+- Source title
+- Abstract and author keywords
+- References and citation counts
+- Document type and country information
+- DOI and Scopus EID identifiers
+
+
+## Search strategy
+
+The bibliographic search was conducted using the Scopus Advanced Search interface. The `TITLE-ABS-KEY` field was used to search publication titles, abstracts, and keywords.
+
+Two complementary search queries were designed. The broad search aimed to capture the wider Edge AI and computer-vision research landscape, while the focused search added cloud-computing and real-time performance requirements.
+
+### Broad search query
+
+The broad query combines edge-related concepts with image classification and computer vision.
+
+```text
+TITLE-ABS-KEY (
+  ("edge AI" OR "edge inference" OR "cloud-edge" OR "edge-cloud")
+  AND ("image classification" OR "image recognition" OR "computer vision")
+)
+AND PUBYEAR > 2018 AND PUBYEAR < 2026
+AND (DOCTYPE(ar) OR DOCTYPE(cp) OR DOCTYPE(ch))
+AND LANGUAGE(english)
+```
+
+**Search boundaries:**
+
+- Publication years: 2019–2025.
+- Document types: journal articles, conference papers, and book chapters.
+- Language: English.
+
+### Focused search query
+
+The focused query introduces additional requirements for cloud computing and real-time performance.
+
+```text
+TITLE-ABS-KEY (
+  ("edge AI" OR "edge inference" OR "edge computing" OR "edge-cloud" OR "cloud-edge")
+  AND ("cloud computing" OR "cloud inference" OR "cloud-based")
+  AND ("image classification" OR "image recognition")
+  AND ("real-time" OR latency OR "inference time" OR "response time")
+)
+AND PUBYEAR > 2020 AND PUBYEAR < 2026
+AND (DOCTYPE(ar) OR DOCTYPE(cp) OR DOCTYPE(ch))
+AND LANGUAGE(english)
+```
+
+**Search boundaries:**
+
+- Publication years: 2021–2025.
+- Document types: journal articles, conference papers, and book chapters.
+- Language: English.
+
+### Search execution
+
+Both queries were executed in Scopus on **13 October 2026**. The broad search was performed first, followed by the focused search.
+
+The original methodology documentation reported 762 broad records and 46 focused records. The working CSV files currently used in this project contain 760 and 45 records, respectively. These differences are retained as a data-provenance issue requiring verification.
+
+### Search-window validation
+
+The focused query specifies a publication period of 2021–2025. However, the current focused CSV contains 9 records dated 2019–2020.
+
+These records fall outside the specified publication-year filter. They are retained in the current analysis for transparency, but this discrepancy must be investigated before the dataset is treated as final.
+
+
+## Dataset selection
+
+
+Two datasets were used:
+
+| Dataset | Number of records | Purpose |
+|---|---:|---|
+| Broad | 760 | Covers the wider Cloud AI and Edge AI research area |
+| Focused | 45 | Concentrates on image classification and computer vision |
+
+The broad dataset provides an overview of the research landscape, while the focused dataset enables a more specific examination of publications related to the research topic.
+
+## Data preparation
+
+The datasets were imported into R using the `readr` package and processed using the `bibliometrix` package.
+
+The preparation and validation process included:
+
+1. Importing the Scopus CSV exports.
+2. Checking the dimensions of each dataset.
+3. Identifying missing metadata values.
+4. Checking for missing and duplicated Scopus EIDs.
+5. Comparing publication years and document types.
+6. Identifying records shared between the two datasets.
+7. Converting the records into the format required by Bibliometrix.
+
+
+## Data validation and dataset overlap
+
+Several validation checks were performed to assess the quality and consistency of the imported datasets.
+
+### Dataset integrity
+
+The following checks were performed:
+
+| Validation check | Broad dataset | Focused dataset |
+|---|---:|---:|
+| Total records | 760 | 45 |
+| Missing Scopus EIDs | 0 | 0 |
+| Duplicate Scopus EIDs | 0 | 0 |
+| Duplicate normalized titles | 1 | 1 |
+
+Both datasets contain unique Scopus EIDs, with no missing identifiers. However, each dataset contains one potential repeated publication title identified through title normalization. These records should be inspected before any duplicate removal is considered.
+
+### Dataset overlap
+
+A comparison of Scopus EIDs identified 15 records shared between the broad and focused datasets.
+
+This overlap is expected because the focused search targets a narrower research area that is partly covered by the broad search.
+
+The two datasets are therefore analyzed separately rather than merged, preserving the distinction between the broader research landscape and the more specific research topic.
+
+### Metadata completeness
+
+Missing metadata values were also examined.
+
+The broad dataset contains 5,895 missing field values, while the focused dataset contains 327. These totals include optional bibliographic fields and should not be interpreted as missing publications.
+
+Core bibliographic fields, including publication title, authors, publication year, document type, language, and Scopus EID, are populated in both datasets.
+
+### Validation limitations
+
+The focused dataset contains 9 publications from 2019–2020, despite the original search query specifying a publication window of 2021–2025.
+
+This discrepancy, together with the differences between the original search-result counts and the current CSV record counts, remains a limitation requiring further verification.
+
+
+## Bibliometric analysis
+
+The analysis examines the following indicators:
+
+- Annual scientific production
+- Most productive authors
+- Most relevant scientific sources
+- Most cited documents
+- Corresponding-author countries
+- Most frequent author keywords
+
+The analysis was conducted separately for the broad and focused datasets to allow comparison between the wider research landscape and the more specific research topic.
+
+## Reproducibility
+
+All data processing and analysis operations are implemented in R scripts stored in the project's `scripts/` directory. Generated tables and visualizations are stored in the `results/` directory.

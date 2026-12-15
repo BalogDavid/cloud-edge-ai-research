@@ -1,0 +1,248 @@
+
+---
+title: "Bibliometric Results"
+---
+
+## Dataset overview
+
+The analysis uses two Scopus datasets:
+
+| Metric | Broad dataset | Focused dataset |
+|---|---:|---:|
+| Publications | 760 | 45 |
+| Publication period | 2019–2025 | 2019–2025 |
+| Sources | 556 | 43 |
+| Authors | 2,786 | 176 |
+| Average citations per document | 12.14 | 12.42 |
+| Annual growth rate | 78.49% | 6.99% |
+
+The broad dataset captures a wider research landscape, whereas the focused dataset contains publications more directly related to image classification and computer vision.
+
+
+## Publication year distribution
+
+The following table compares the annual publication output of the two datasets.
+
+| Publication year | Broad dataset | Focused dataset |
+|---:|---:|---:|
+| 2019 | 12 | 6 |
+| 2020 | 27 | 3 |
+| 2021 | 51 | 3 |
+| 2022 | 80 | 7 |
+| 2023 | 93 | 3 |
+| 2024 | 109 | 14 |
+| 2025 | 388 | 9 |
+| **Total** | **760** | **45** |
+
+The broad dataset shows a substantial increase in publication activity in 2025. In contrast, the focused dataset has a smaller publication volume, with its highest annual output occurring in 2024.
+
+## Distribution by document type
+
+The document types identified in the two datasets are compared below.
+
+| Document type | Broad dataset | Focused dataset |
+|---|---:|---:|
+| Journal articles | 225 | 22 |
+| Conference papers | 512 | 23 |
+| Book chapters | 23 | 0 |
+| **Total** | **760** | **45** |
+
+Conference papers represent the largest document category in the broad dataset. In the focused dataset, journal articles and conference papers have relatively similar representation.
+
+
+## Author keyword analysis
+
+Author keywords provide an overview of the main research topics represented in the publications.
+
+### Broad dataset
+
+The ten most frequent author keywords in the broad dataset are:
+
+| Author keyword | Occurrences |
+|---|---:|
+| Edge AI | 191 |
+| Computer vision | 150 |
+| Deep learning | 142 |
+| Edge computing | 105 |
+| Object detection | 43 |
+| Machine learning | 41 |
+| Artificial intelligence | 38 |
+| Image classification | 35 |
+| IoT | 28 |
+| Federated learning | 22 |
+
+### Focused dataset
+
+The most frequent author keywords in the focused dataset include:
+
+| Author keyword | Occurrences |
+|---|---:|
+| Edge computing | 23 |
+| Deep learning | 9 |
+| Image recognition | 9 |
+| Cloud computing | 7 |
+| Image classification | 6 |
+| IoT | 6 |
+| CNN | 4 |
+
+### Comparison
+
+The broad dataset is dominated by Edge AI, computer vision, and deep learning, reflecting its wider research scope.
+
+In the focused dataset, Edge computing is the most frequent author keyword, followed by Deep learning and Image recognition. Cloud computing and Image classification are also represented among the most frequent keywords.
+
+This difference reflects the narrower search strategy, which explicitly requires cloud-related and image-classification concepts alongside edge-related terms.
+
+
+## Citation and collaboration indicators
+
+### Citation indicators
+
+Citation indicators provide an overview of the academic influence of the publications included in each dataset.
+
+| Indicator | Broad dataset | Focused dataset |
+|---|---:|---:|
+| Average citations per document | 12.14 | 12.42 |
+| Average citations per year per document | 3.052 | 2.801 |
+| Average document age (years) | 2.24 | 3.31 |
+
+The focused dataset has a slightly higher average number of citations per document. However, the broad dataset has a higher average number of citations per year per document.
+
+These indicators should be interpreted with consideration for the different dataset sizes and publication-year distributions.
+
+### Author collaboration
+
+Collaboration indicators provide insight into the authorship structure of the publications.
+
+| Indicator | Broad dataset | Focused dataset |
+|---|---:|---:|
+| Total authors | 2,786 | 176 |
+| Author appearances | 3,375 | 183 |
+| Single-authored documents | 23 | 2 |
+| Average co-authors per document | 4.44 | 4.07 |
+| International co-authorship (%) | 19.61% | 26.67% |
+
+Both datasets demonstrate substantial multi-author collaboration.
+
+The focused dataset has a higher proportion of international co-authorship, suggesting that publications in this narrower research area involve a greater share of cross-country collaboration.
+
+### Interpretation
+
+The citation indicators show broadly similar average citation levels across the two datasets. The collaboration indicators suggest that international research cooperation is relatively more prominent in the focused dataset.
+
+These findings describe the bibliographic characteristics of the retrieved publications and should not be interpreted as direct measures of research quality.
+
+
+## Discussion
+
+### Research trends
+
+The broad dataset demonstrates a strong research presence around Edge AI, computer vision, deep learning, and edge computing. These topics represent the main themes in the wider research landscape.
+
+The focused dataset places greater emphasis on edge computing, cloud computing, image recognition, and image classification. This reflects its narrower search strategy and closer relationship with the central research question.
+
+### Publication activity
+
+The broad dataset contains a substantial concentration of publications in 2025. Although this indicates considerable publication activity in the retrieved records, the result should be interpreted cautiously because publication coverage and database indexing can influence the annual distribution.
+
+The focused dataset has a considerably smaller publication volume, making individual yearly changes more noticeable.
+
+### Research collaboration
+
+Both datasets demonstrate collaboration between multiple authors. International co-authorship represents 19.61% of the broad dataset and 26.67% of the focused dataset.
+
+This suggests that international collaboration is relatively more prominent in the focused research area.
+
+### Implications for the research project
+
+The bibliometric findings provide a foundation for the subsequent comparative investigation of cloud-based and edge-based AI.
+
+The prominence of edge computing, cloud computing, and image classification in the focused dataset supports the relevance of investigating these deployment approaches.
+
+However, bibliometric indicators alone cannot establish which architecture provides better classification accuracy, inference latency, resource consumption, or energy efficiency. These aspects require separate experimental evaluation.
+
+## Research limitations
+
+Several limitations should be considered when interpreting the findings.
+
+1. **Database coverage:** The investigation relies exclusively on Scopus records and may not include all relevant scientific publications.
+
+2. **Search strategy:** The results depend on the selected keywords, Boolean operators, and publication-year filters.
+
+3. **Dataset inconsistencies:** The original search documentation reports 762 broad records and 46 focused records, while the current working datasets contain 760 and 45 records.
+
+4. **Publication-year discrepancy:** Nine records in the focused dataset fall outside its specified 2021–2025 search period.
+
+5. **Metadata completeness:** Some optional bibliographic fields contain missing values, which may affect particular analyses.
+
+6. **Citation dynamics:** Citation counts depend on the Scopus retrieval date and may change over time.
+
+7. **Duplicate titles:** Each dataset contains one potential repeated title requiring manual verification.
+
+8. **No experimental benchmarking:** This bibliometric investigation does not measure the actual performance of cloud or edge AI systems.
+
+## Conclusion
+
+The bibliometric investigation identifies the main publication trends, contributors, research sources, citation patterns, and keywords associated with Cloud and Edge AI.
+
+The broad dataset provides an overview of the wider research landscape, while the focused dataset offers a more targeted perspective on cloud-edge computing and image classification.
+
+These findings establish the literature-based foundation for the next stage of the research: an experimental comparison of cloud-based and edge-based image classification systems.
+
+
+## Annual scientific production
+
+![Annual scientific production comparison between the broad and focused datasets.](figures/annual_scientific_production.png)
+
+The broad dataset shows a substantial increase in publications during 2025, with 388 records published in that year. This represents approximately 51.05% of the broad dataset.
+
+The focused dataset has a smaller and less consistent annual publication distribution.
+
+## Most productive authors
+
+![Top 10 most productive authors in the broad dataset.](figures/broad_top_authors.png)
+
+LI Y is the most productive author in the broad dataset, with 14 publications. ZHANG X and ZHANG J follow with 11 publications each.
+
+## Most relevant scientific sources
+
+![Top 10 most relevant sources in the broad dataset.](figures/broad_top_sources.png)
+
+IEEE Access is the most relevant source by publication count in the broad dataset. Other prominent sources include Sensors, Proceedings of SPIE, and Lecture Notes in Computer Science.
+
+## Most cited documents
+
+![Top 10 most cited documents in the broad dataset.](figures/broad_top_cited_documents.png)
+
+The most cited document in the broad dataset is a publication by McEnroe P. (2022), published in IEEE Internet of Things Journal, with 535 citations.
+
+## Corresponding-author countries
+
+![Top countries by corresponding author in the broad dataset.](figures/broad_top_countries.png)
+
+China has the highest number of publications by corresponding-author country, followed by India and the United States.
+
+## Most frequent author keywords
+
+![Top 10 most relevant author keywords in the broad dataset.](figures/broad_top_keywords.png)
+
+The most frequent author keywords are:
+
+- Edge AI
+- Computer vision
+- Deep learning
+- Edge computing
+- Object detection
+- Machine learning
+- Artificial intelligence
+- Image classification
+
+These keywords indicate a strong research focus on AI models, computer vision applications, and computation closer to the data source.
+
+## Initial observations
+
+The bibliometric results suggest that Edge AI and computer vision are closely connected research areas, with growing publication activity in the broader dataset.
+
+The focused dataset provides a narrower view of image classification research. Its smaller size should be considered when interpreting its bibliometric indicators.
+
+These findings describe publication patterns and citation activity; they do not, by themselves, establish whether cloud or edge architectures perform better in real-time image classification.
