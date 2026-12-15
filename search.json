@@ -1,0 +1,261 @@
+[
+  {
+    "objectID": "methodology.html",
+    "href": "methodology.html",
+    "title": "Research Methodology",
+    "section": "",
+    "text": "This study uses a bibliometric research approach to examine scientific publications related to Cloud AI, Edge AI, and real-time image classification.\nThe analysis is based on bibliographic metadata retrieved from the Scopus database. Two datasets were prepared to examine the research area at different levels of specificity."
+  },
+  {
+    "objectID": "methodology.html#research-design",
+    "href": "methodology.html#research-design",
+    "title": "Research Methodology",
+    "section": "",
+    "text": "This study uses a bibliometric research approach to examine scientific publications related to Cloud AI, Edge AI, and real-time image classification.\nThe analysis is based on bibliographic metadata retrieved from the Scopus database. Two datasets were prepared to examine the research area at different levels of specificity."
+  },
+  {
+    "objectID": "methodology.html#data-source",
+    "href": "methodology.html#data-source",
+    "title": "Research Methodology",
+    "section": "2 Data source",
+    "text": "2 Data source\nScopus was selected as the bibliographic data source. The exported records contain metadata such as:\n\nAuthors and publication titles\nPublication year\nSource title\nAbstract and author keywords\nReferences and citation counts\nDocument type and country information\nDOI and Scopus EID identifiers"
+  },
+  {
+    "objectID": "methodology.html#search-strategy",
+    "href": "methodology.html#search-strategy",
+    "title": "Research Methodology",
+    "section": "3 Search strategy",
+    "text": "3 Search strategy\nThe bibliographic search was conducted using the Scopus Advanced Search interface. The TITLE-ABS-KEY field was used to search publication titles, abstracts, and keywords.\nTwo complementary search queries were designed. The broad search aimed to capture the wider Edge AI and computer-vision research landscape, while the focused search added cloud-computing and real-time performance requirements.\n\n3.1 Broad search query\nThe broad query combines edge-related concepts with image classification and computer vision.\nTITLE-ABS-KEY (\n  (\"edge AI\" OR \"edge inference\" OR \"cloud-edge\" OR \"edge-cloud\")\n  AND (\"image classification\" OR \"image recognition\" OR \"computer vision\")\n)\nAND PUBYEAR &gt; 2018 AND PUBYEAR &lt; 2026\nAND (DOCTYPE(ar) OR DOCTYPE(cp) OR DOCTYPE(ch))\nAND LANGUAGE(english)\nSearch boundaries:\n\nPublication years: 2019–2025.\nDocument types: journal articles, conference papers, and book chapters.\nLanguage: English.\n\n\n\n3.2 Focused search query\nThe focused query introduces additional requirements for cloud computing and real-time performance.\nTITLE-ABS-KEY (\n  (\"edge AI\" OR \"edge inference\" OR \"edge computing\" OR \"edge-cloud\" OR \"cloud-edge\")\n  AND (\"cloud computing\" OR \"cloud inference\" OR \"cloud-based\")\n  AND (\"image classification\" OR \"image recognition\")\n  AND (\"real-time\" OR latency OR \"inference time\" OR \"response time\")\n)\nAND PUBYEAR &gt; 2020 AND PUBYEAR &lt; 2026\nAND (DOCTYPE(ar) OR DOCTYPE(cp) OR DOCTYPE(ch))\nAND LANGUAGE(english)\nSearch boundaries:\n\nPublication years: 2021–2025.\nDocument types: journal articles, conference papers, and book chapters.\nLanguage: English.\n\n\n\n3.3 Search execution\nBoth queries were executed in Scopus on 13 October 2026. The broad search was performed first, followed by the focused search.\nThe original methodology documentation reported 762 broad records and 46 focused records. The working CSV files currently used in this project contain 760 and 45 records, respectively. These differences are retained as a data-provenance issue requiring verification.\n\n\n3.4 Search-window validation\nThe focused query specifies a publication period of 2021–2025. However, the current focused CSV contains 9 records dated 2019–2020.\nThese records fall outside the specified publication-year filter. They are retained in the current analysis for transparency, but this discrepancy must be investigated before the dataset is treated as final."
+  },
+  {
+    "objectID": "methodology.html#dataset-selection",
+    "href": "methodology.html#dataset-selection",
+    "title": "Research Methodology",
+    "section": "4 Dataset selection",
+    "text": "4 Dataset selection\nTwo datasets were used:\n\n\n\n\n\n\n\n\nDataset\nNumber of records\nPurpose\n\n\n\n\nBroad\n760\nCovers the wider Cloud AI and Edge AI research area\n\n\nFocused\n45\nConcentrates on image classification and computer vision\n\n\n\nThe broad dataset provides an overview of the research landscape, while the focused dataset enables a more specific examination of publications related to the research topic."
+  },
+  {
+    "objectID": "methodology.html#data-preparation",
+    "href": "methodology.html#data-preparation",
+    "title": "Research Methodology",
+    "section": "5 Data preparation",
+    "text": "5 Data preparation\nThe datasets were imported into R using the readr package and processed using the bibliometrix package.\nThe preparation and validation process included:\n\nImporting the Scopus CSV exports.\nChecking the dimensions of each dataset.\nIdentifying missing metadata values.\nChecking for missing and duplicated Scopus EIDs.\nComparing publication years and document types.\nIdentifying records shared between the two datasets.\nConverting the records into the format required by Bibliometrix."
+  },
+  {
+    "objectID": "methodology.html#data-validation-and-dataset-overlap",
+    "href": "methodology.html#data-validation-and-dataset-overlap",
+    "title": "Research Methodology",
+    "section": "6 Data validation and dataset overlap",
+    "text": "6 Data validation and dataset overlap\nSeveral validation checks were performed to assess the quality and consistency of the imported datasets.\n\n6.1 Dataset integrity\nThe following checks were performed:\n\n\n\nValidation check\nBroad dataset\nFocused dataset\n\n\n\n\nTotal records\n760\n45\n\n\nMissing Scopus EIDs\n0\n0\n\n\nDuplicate Scopus EIDs\n0\n0\n\n\nDuplicate normalized titles\n1\n1\n\n\n\nBoth datasets contain unique Scopus EIDs, with no missing identifiers. However, each dataset contains one potential repeated publication title identified through title normalization. These records should be inspected before any duplicate removal is considered.\n\n\n6.2 Dataset overlap\nA comparison of Scopus EIDs identified 15 records shared between the broad and focused datasets.\nThis overlap is expected because the focused search targets a narrower research area that is partly covered by the broad search.\nThe two datasets are therefore analyzed separately rather than merged, preserving the distinction between the broader research landscape and the more specific research topic.\n\n\n6.3 Metadata completeness\nMissing metadata values were also examined.\nThe broad dataset contains 5,895 missing field values, while the focused dataset contains 327. These totals include optional bibliographic fields and should not be interpreted as missing publications.\nCore bibliographic fields, including publication title, authors, publication year, document type, language, and Scopus EID, are populated in both datasets.\n\n\n6.4 Validation limitations\nThe focused dataset contains 9 publications from 2019–2020, despite the original search query specifying a publication window of 2021–2025.\nThis discrepancy, together with the differences between the original search-result counts and the current CSV record counts, remains a limitation requiring further verification."
+  },
+  {
+    "objectID": "methodology.html#bibliometric-analysis",
+    "href": "methodology.html#bibliometric-analysis",
+    "title": "Research Methodology",
+    "section": "7 Bibliometric analysis",
+    "text": "7 Bibliometric analysis\nThe analysis examines the following indicators:\n\nAnnual scientific production\nMost productive authors\nMost relevant scientific sources\nMost cited documents\nCorresponding-author countries\nMost frequent author keywords\n\nThe analysis was conducted separately for the broad and focused datasets to allow comparison between the wider research landscape and the more specific research topic."
+  },
+  {
+    "objectID": "methodology.html#reproducibility",
+    "href": "methodology.html#reproducibility",
+    "title": "Research Methodology",
+    "section": "8 Reproducibility",
+    "text": "8 Reproducibility\nAll data processing and analysis operations are implemented in R scripts stored in the project’s scripts/ directory. Generated tables and visualizations are stored in the results/ directory."
+  },
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Bibliometric Results",
+    "section": "",
+    "text": "The analysis uses two Scopus datasets:\n\n\n\nMetric\nBroad dataset\nFocused dataset\n\n\n\n\nPublications\n760\n45\n\n\nPublication period\n2019–2025\n2019–2025\n\n\nSources\n556\n43\n\n\nAuthors\n2,786\n176\n\n\nAverage citations per document\n12.14\n12.42\n\n\nAnnual growth rate\n78.49%\n6.99%\n\n\n\nThe broad dataset captures a wider research landscape, whereas the focused dataset contains publications more directly related to image classification and computer vision."
+  },
+  {
+    "objectID": "results.html#dataset-overview",
+    "href": "results.html#dataset-overview",
+    "title": "Bibliometric Results",
+    "section": "",
+    "text": "The analysis uses two Scopus datasets:\n\n\n\nMetric\nBroad dataset\nFocused dataset\n\n\n\n\nPublications\n760\n45\n\n\nPublication period\n2019–2025\n2019–2025\n\n\nSources\n556\n43\n\n\nAuthors\n2,786\n176\n\n\nAverage citations per document\n12.14\n12.42\n\n\nAnnual growth rate\n78.49%\n6.99%\n\n\n\nThe broad dataset captures a wider research landscape, whereas the focused dataset contains publications more directly related to image classification and computer vision."
+  },
+  {
+    "objectID": "results.html#publication-year-distribution",
+    "href": "results.html#publication-year-distribution",
+    "title": "Bibliometric Results",
+    "section": "2 Publication year distribution",
+    "text": "2 Publication year distribution\nThe following table compares the annual publication output of the two datasets.\n\n\n\nPublication year\nBroad dataset\nFocused dataset\n\n\n\n\n2019\n12\n6\n\n\n2020\n27\n3\n\n\n2021\n51\n3\n\n\n2022\n80\n7\n\n\n2023\n93\n3\n\n\n2024\n109\n14\n\n\n2025\n388\n9\n\n\nTotal\n760\n45\n\n\n\nThe broad dataset shows a substantial increase in publication activity in 2025. In contrast, the focused dataset has a smaller publication volume, with its highest annual output occurring in 2024."
+  },
+  {
+    "objectID": "results.html#distribution-by-document-type",
+    "href": "results.html#distribution-by-document-type",
+    "title": "Bibliometric Results",
+    "section": "3 Distribution by document type",
+    "text": "3 Distribution by document type\nThe document types identified in the two datasets are compared below.\n\n\n\nDocument type\nBroad dataset\nFocused dataset\n\n\n\n\nJournal articles\n225\n22\n\n\nConference papers\n512\n23\n\n\nBook chapters\n23\n0\n\n\nTotal\n760\n45\n\n\n\nConference papers represent the largest document category in the broad dataset. In the focused dataset, journal articles and conference papers have relatively similar representation."
+  },
+  {
+    "objectID": "results.html#author-keyword-analysis",
+    "href": "results.html#author-keyword-analysis",
+    "title": "Bibliometric Results",
+    "section": "4 Author keyword analysis",
+    "text": "4 Author keyword analysis\nAuthor keywords provide an overview of the main research topics represented in the publications.\n\n4.1 Broad dataset\nThe ten most frequent author keywords in the broad dataset are:\n\n\n\nAuthor keyword\nOccurrences\n\n\n\n\nEdge AI\n191\n\n\nComputer vision\n150\n\n\nDeep learning\n142\n\n\nEdge computing\n105\n\n\nObject detection\n43\n\n\nMachine learning\n41\n\n\nArtificial intelligence\n38\n\n\nImage classification\n35\n\n\nIoT\n28\n\n\nFederated learning\n22\n\n\n\n\n\n4.2 Focused dataset\nThe most frequent author keywords in the focused dataset include:\n\n\n\nAuthor keyword\nOccurrences\n\n\n\n\nEdge computing\n23\n\n\nDeep learning\n9\n\n\nImage recognition\n9\n\n\nCloud computing\n7\n\n\nImage classification\n6\n\n\nIoT\n6\n\n\nCNN\n4\n\n\n\n\n\n4.3 Comparison\nThe broad dataset is dominated by Edge AI, computer vision, and deep learning, reflecting its wider research scope.\nIn the focused dataset, Edge computing is the most frequent author keyword, followed by Deep learning and Image recognition. Cloud computing and Image classification are also represented among the most frequent keywords.\nThis difference reflects the narrower search strategy, which explicitly requires cloud-related and image-classification concepts alongside edge-related terms."
+  },
+  {
+    "objectID": "results.html#citation-and-collaboration-indicators",
+    "href": "results.html#citation-and-collaboration-indicators",
+    "title": "Bibliometric Results",
+    "section": "5 Citation and collaboration indicators",
+    "text": "5 Citation and collaboration indicators\n\n5.1 Citation indicators\nCitation indicators provide an overview of the academic influence of the publications included in each dataset.\n\n\n\nIndicator\nBroad dataset\nFocused dataset\n\n\n\n\nAverage citations per document\n12.14\n12.42\n\n\nAverage citations per year per document\n3.052\n2.801\n\n\nAverage document age (years)\n2.24\n3.31\n\n\n\nThe focused dataset has a slightly higher average number of citations per document. However, the broad dataset has a higher average number of citations per year per document.\nThese indicators should be interpreted with consideration for the different dataset sizes and publication-year distributions.\n\n\n5.2 Author collaboration\nCollaboration indicators provide insight into the authorship structure of the publications.\n\n\n\nIndicator\nBroad dataset\nFocused dataset\n\n\n\n\nTotal authors\n2,786\n176\n\n\nAuthor appearances\n3,375\n183\n\n\nSingle-authored documents\n23\n2\n\n\nAverage co-authors per document\n4.44\n4.07\n\n\nInternational co-authorship (%)\n19.61%\n26.67%\n\n\n\nBoth datasets demonstrate substantial multi-author collaboration.\nThe focused dataset has a higher proportion of international co-authorship, suggesting that publications in this narrower research area involve a greater share of cross-country collaboration.\n\n\n5.3 Interpretation\nThe citation indicators show broadly similar average citation levels across the two datasets. The collaboration indicators suggest that international research cooperation is relatively more prominent in the focused dataset.\nThese findings describe the bibliographic characteristics of the retrieved publications and should not be interpreted as direct measures of research quality."
+  },
+  {
+    "objectID": "results.html#discussion",
+    "href": "results.html#discussion",
+    "title": "Bibliometric Results",
+    "section": "6 Discussion",
+    "text": "6 Discussion\n\n6.1 Research trends\nThe broad dataset demonstrates a strong research presence around Edge AI, computer vision, deep learning, and edge computing. These topics represent the main themes in the wider research landscape.\nThe focused dataset places greater emphasis on edge computing, cloud computing, image recognition, and image classification. This reflects its narrower search strategy and closer relationship with the central research question.\n\n\n6.2 Publication activity\nThe broad dataset contains a substantial concentration of publications in 2025. Although this indicates considerable publication activity in the retrieved records, the result should be interpreted cautiously because publication coverage and database indexing can influence the annual distribution.\nThe focused dataset has a considerably smaller publication volume, making individual yearly changes more noticeable.\n\n\n6.3 Research collaboration\nBoth datasets demonstrate collaboration between multiple authors. International co-authorship represents 19.61% of the broad dataset and 26.67% of the focused dataset.\nThis suggests that international collaboration is relatively more prominent in the focused research area.\n\n\n6.4 Implications for the research project\nThe bibliometric findings provide a foundation for the subsequent comparative investigation of cloud-based and edge-based AI.\nThe prominence of edge computing, cloud computing, and image classification in the focused dataset supports the relevance of investigating these deployment approaches.\nHowever, bibliometric indicators alone cannot establish which architecture provides better classification accuracy, inference latency, resource consumption, or energy efficiency. These aspects require separate experimental evaluation."
+  },
+  {
+    "objectID": "results.html#research-limitations",
+    "href": "results.html#research-limitations",
+    "title": "Bibliometric Results",
+    "section": "7 Research limitations",
+    "text": "7 Research limitations\nSeveral limitations should be considered when interpreting the findings.\n\nDatabase coverage: The investigation relies exclusively on Scopus records and may not include all relevant scientific publications.\nSearch strategy: The results depend on the selected keywords, Boolean operators, and publication-year filters.\nDataset inconsistencies: The original search documentation reports 762 broad records and 46 focused records, while the current working datasets contain 760 and 45 records.\nPublication-year discrepancy: Nine records in the focused dataset fall outside its specified 2021–2025 search period.\nMetadata completeness: Some optional bibliographic fields contain missing values, which may affect particular analyses.\nCitation dynamics: Citation counts depend on the Scopus retrieval date and may change over time.\nDuplicate titles: Each dataset contains one potential repeated title requiring manual verification.\nNo experimental benchmarking: This bibliometric investigation does not measure the actual performance of cloud or edge AI systems."
+  },
+  {
+    "objectID": "results.html#conclusion",
+    "href": "results.html#conclusion",
+    "title": "Bibliometric Results",
+    "section": "8 Conclusion",
+    "text": "8 Conclusion\nThe bibliometric investigation identifies the main publication trends, contributors, research sources, citation patterns, and keywords associated with Cloud and Edge AI.\nThe broad dataset provides an overview of the wider research landscape, while the focused dataset offers a more targeted perspective on cloud-edge computing and image classification.\nThese findings establish the literature-based foundation for the next stage of the research: an experimental comparison of cloud-based and edge-based image classification systems."
+  },
+  {
+    "objectID": "results.html#annual-scientific-production",
+    "href": "results.html#annual-scientific-production",
+    "title": "Bibliometric Results",
+    "section": "9 Annual scientific production",
+    "text": "9 Annual scientific production\n\n\n\nAnnual scientific production comparison between the broad and focused datasets.\n\n\nThe broad dataset shows a substantial increase in publications during 2025, with 388 records published in that year. This represents approximately 51.05% of the broad dataset.\nThe focused dataset has a smaller and less consistent annual publication distribution."
+  },
+  {
+    "objectID": "results.html#most-productive-authors",
+    "href": "results.html#most-productive-authors",
+    "title": "Bibliometric Results",
+    "section": "10 Most productive authors",
+    "text": "10 Most productive authors\n\n\n\nTop 10 most productive authors in the broad dataset.\n\n\nLI Y is the most productive author in the broad dataset, with 14 publications. ZHANG X and ZHANG J follow with 11 publications each."
+  },
+  {
+    "objectID": "results.html#most-relevant-scientific-sources",
+    "href": "results.html#most-relevant-scientific-sources",
+    "title": "Bibliometric Results",
+    "section": "11 Most relevant scientific sources",
+    "text": "11 Most relevant scientific sources\n\n\n\nTop 10 most relevant sources in the broad dataset.\n\n\nIEEE Access is the most relevant source by publication count in the broad dataset. Other prominent sources include Sensors, Proceedings of SPIE, and Lecture Notes in Computer Science."
+  },
+  {
+    "objectID": "results.html#most-cited-documents",
+    "href": "results.html#most-cited-documents",
+    "title": "Bibliometric Results",
+    "section": "12 Most cited documents",
+    "text": "12 Most cited documents\n\n\n\nTop 10 most cited documents in the broad dataset.\n\n\nThe most cited document in the broad dataset is a publication by McEnroe P. (2022), published in IEEE Internet of Things Journal, with 535 citations."
+  },
+  {
+    "objectID": "results.html#corresponding-author-countries",
+    "href": "results.html#corresponding-author-countries",
+    "title": "Bibliometric Results",
+    "section": "13 Corresponding-author countries",
+    "text": "13 Corresponding-author countries\n\n\n\nTop countries by corresponding author in the broad dataset.\n\n\nChina has the highest number of publications by corresponding-author country, followed by India and the United States."
+  },
+  {
+    "objectID": "results.html#most-frequent-author-keywords",
+    "href": "results.html#most-frequent-author-keywords",
+    "title": "Bibliometric Results",
+    "section": "14 Most frequent author keywords",
+    "text": "14 Most frequent author keywords\n\n\n\nTop 10 most relevant author keywords in the broad dataset.\n\n\nThe most frequent author keywords are:\n\nEdge AI\nComputer vision\nDeep learning\nEdge computing\nObject detection\nMachine learning\nArtificial intelligence\nImage classification\n\nThese keywords indicate a strong research focus on AI models, computer vision applications, and computation closer to the data source."
+  },
+  {
+    "objectID": "results.html#initial-observations",
+    "href": "results.html#initial-observations",
+    "title": "Bibliometric Results",
+    "section": "15 Initial observations",
+    "text": "15 Initial observations\nThe bibliometric results suggest that Edge AI and computer vision are closely connected research areas, with growing publication activity in the broader dataset.\nThe focused dataset provides a narrower view of image classification research. Its smaller size should be considered when interpreting its bibliometric indicators.\nThese findings describe publication patterns and citation activity; they do not, by themselves, establish whether cloud or edge architectures perform better in real-time image classification."
+  },
+  {
+    "objectID": "reproducibility.html",
+    "href": "reproducibility.html",
+    "title": "Reproducibility",
+    "section": "",
+    "text": "This project follows a reproducible research workflow. Data processing, bibliometric analysis, and visualization are implemented using R scripts.\nThe project structure separates source data, analysis scripts, generated results, and documentation."
+  },
+  {
+    "objectID": "reproducibility.html#overview",
+    "href": "reproducibility.html#overview",
+    "title": "Reproducibility",
+    "section": "",
+    "text": "This project follows a reproducible research workflow. Data processing, bibliometric analysis, and visualization are implemented using R scripts.\nThe project structure separates source data, analysis scripts, generated results, and documentation."
+  },
+  {
+    "objectID": "reproducibility.html#project-structure",
+    "href": "reproducibility.html#project-structure",
+    "title": "Reproducibility",
+    "section": "2 Project structure",
+    "text": "2 Project structure\nThe main project directories are organized as follows:\ncloud-edge-ai-research/\n├── data/\n│   ├── scopus_broad.csv\n│   └── scopus_focused.csv\n├── scripts/\n│   ├── 01_import_data.R\n│   ├── 02_data_quality.R\n│   ├── 03_dataset_comparison.R\n│   ├── 04_export_validation.R\n│   ├── 05_bibliometric_analysis.R\n│   ├── 06_export_bibliometric_tables.R\n│   └── 07_generate_figures.R\n├── results/\n│   ├── tables/\n│   ├── figures/\n│   ├── broad_bibliometric_results.rds\n│   └── focused_bibliometric_results.rds\n├── documentation/\n├── website/\n├── renv.lock\n└── setup.R"
+  },
+  {
+    "objectID": "reproducibility.html#software-and-dependencies",
+    "href": "reproducibility.html#software-and-dependencies",
+    "title": "Reproducibility",
+    "section": "3 Software and dependencies",
+    "text": "3 Software and dependencies\nThe analysis uses the following tools:\n\n\n\nTool\nPurpose\n\n\n\n\nR\nData processing and analysis\n\n\nBibliometrix\nBibliometric analysis\n\n\nTidyverse\nData manipulation and visualization\n\n\nQuarto\nResearch documentation and website\n\n\nrenv\nR package dependency management\n\n\nGit\nVersion control\n\n\n\nThe renv.lock file records the R package environment used by the project."
+  },
+  {
+    "objectID": "reproducibility.html#reproducing-the-analysis",
+    "href": "reproducibility.html#reproducing-the-analysis",
+    "title": "Reproducibility",
+    "section": "4 Reproducing the analysis",
+    "text": "4 Reproducing the analysis\nTo reproduce the analysis on another computer:\n\nInstall R and Quarto.\nObtain the project repository.\nOpen the project in RStudio or Positron.\nRestore the package environment using renv.\nEnsure the Scopus CSV files are available in the data/ directory.\nExecute the R scripts in numerical order.\n\nTo restore the R environment, run:\nrenv::restore()\nTo execute an individual analysis script, run:\nsource(\"scripts/01_import_data.R\")\nContinue with the remaining scripts in numerical order."
+  },
+  {
+    "objectID": "reproducibility.html#generated-outputs",
+    "href": "reproducibility.html#generated-outputs",
+    "title": "Reproducibility",
+    "section": "5 Generated outputs",
+    "text": "5 Generated outputs\nThe analysis produces:\n\nDataset validation and comparison tables.\nBibliometric summary tables.\nPublication and citation statistics.\nGraphical visualizations of research trends.\nRDS files containing Bibliometrix analysis objects.\n\nGenerated outputs are stored in the results/ directory."
+  },
+  {
+    "objectID": "reproducibility.html#version-control-and-project-sharing",
+    "href": "reproducibility.html#version-control-and-project-sharing",
+    "title": "Reproducibility",
+    "section": "6 Version control and project sharing",
+    "text": "6 Version control and project sharing\nGit is used to track changes to the analysis scripts, documentation, and website.\nThe project is intended to be published in a GitHub repository, allowing the research workflow and its documentation to be inspected and reproduced.\nAccess to the original Scopus exports may be subject to database licensing and redistribution restrictions. Therefore, the availability of raw data must be considered separately from the availability of scripts and analysis outputs."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Comparative Analysis of Cloud and Edge AI",
+    "section": "",
+    "text": "Artificial Intelligence (AI) is increasingly used for image classification and other computer vision tasks. Traditionally, these applications rely on cloud infrastructure for computational processing. However, Edge AI enables AI models to run closer to where data is generated, potentially reducing latency and dependence on network connectivity.\nThis research examines the relationship between cloud computing and edge computing in AI-based image classification, with particular attention to real-time applications.\nThe project includes a bibliometric analysis of scientific publications retrieved from Scopus. Two datasets are considered: a broad dataset covering the wider research area and a focused dataset targeting publications more directly related to image classification and computer vision."
+  },
+  {
+    "objectID": "index.html#project-overview",
+    "href": "index.html#project-overview",
+    "title": "Comparative Analysis of Cloud and Edge AI",
+    "section": "",
+    "text": "Artificial Intelligence (AI) is increasingly used for image classification and other computer vision tasks. Traditionally, these applications rely on cloud infrastructure for computational processing. However, Edge AI enables AI models to run closer to where data is generated, potentially reducing latency and dependence on network connectivity.\nThis research examines the relationship between cloud computing and edge computing in AI-based image classification, with particular attention to real-time applications.\nThe project includes a bibliometric analysis of scientific publications retrieved from Scopus. Two datasets are considered: a broad dataset covering the wider research area and a focused dataset targeting publications more directly related to image classification and computer vision."
+  },
+  {
+    "objectID": "index.html#research-objectives",
+    "href": "index.html#research-objectives",
+    "title": "Comparative Analysis of Cloud and Edge AI",
+    "section": "2 Research objectives",
+    "text": "2 Research objectives\nThe main objectives are:\n\nAnalyze the scientific production and publication trends in Cloud and Edge AI.\nIdentify the most productive authors, countries, and scientific sources.\nExamine the most frequently occurring author keywords and research topics.\nIdentify influential publications based on citation metrics.\nCompare the broad and focused datasets to understand how research trends differ.\nEstablish a foundation for a comparative investigation of cloud-based and edge-based AI for real-time image classification."
+  },
+  {
+    "objectID": "index.html#research-approach",
+    "href": "index.html#research-approach",
+    "title": "Comparative Analysis of Cloud and Edge AI",
+    "section": "3 Research approach",
+    "text": "3 Research approach\nThe research follows a reproducible bibliometric workflow using:\n\nScopus — scientific literature retrieval.\nR — data processing and statistical analysis.\nBibliometrix — bibliometric analysis.\nQuarto — documentation and website generation.\nrenv — R package environment management.\nGit and GitHub — version control and project sharing.\n\nAll analysis scripts and generated results are organized within the project repository."
+  },
+  {
+    "objectID": "index.html#website-structure",
+    "href": "index.html#website-structure",
+    "title": "Comparative Analysis of Cloud and Edge AI",
+    "section": "4 Website structure",
+    "text": "4 Website structure\nUse the navigation bar to explore the research methodology, bibliometric results, and reproducibility information."
+  }
+]
