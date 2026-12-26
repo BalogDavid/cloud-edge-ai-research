@@ -1,5 +1,117 @@
 [
   {
+    "objectID": "methodology.html",
+    "href": "methodology.html",
+    "title": "Research Methodology",
+    "section": "",
+    "text": "This study uses a bibliometric research approach to examine scientific publications related to Cloud AI, Edge AI, and real-time image classification.\nThe analysis is based on bibliographic metadata retrieved from the Scopus database. Two datasets were prepared to examine the research area at different levels of specificity."
+  },
+  {
+    "objectID": "methodology.html#research-design",
+    "href": "methodology.html#research-design",
+    "title": "Research Methodology",
+    "section": "",
+    "text": "This study uses a bibliometric research approach to examine scientific publications related to Cloud AI, Edge AI, and real-time image classification.\nThe analysis is based on bibliographic metadata retrieved from the Scopus database. Two datasets were prepared to examine the research area at different levels of specificity."
+  },
+  {
+    "objectID": "methodology.html#data-source",
+    "href": "methodology.html#data-source",
+    "title": "Research Methodology",
+    "section": "2 Data source",
+    "text": "2 Data source\nScopus was selected as the bibliographic data source. The exported records contain metadata such as:\n\nAuthors and publication titles\nPublication year\nSource title\nAbstract and author keywords\nReferences and citation counts\nDocument type and country information\nDOI and Scopus EID identifiers"
+  },
+  {
+    "objectID": "methodology.html#search-strategy",
+    "href": "methodology.html#search-strategy",
+    "title": "Research Methodology",
+    "section": "3 Search strategy",
+    "text": "3 Search strategy\nThe bibliographic search was conducted using the Scopus Advanced Search interface. The TITLE-ABS-KEY field was used to search publication titles, abstracts, and keywords.\nTwo complementary search queries were designed. The broad search aimed to capture the wider Edge AI and computer-vision research landscape, while the focused search added cloud-computing and real-time performance requirements.\n\n3.1 Broad search query\nThe broad query combines edge-related concepts with image classification and computer vision.\nTITLE-ABS-KEY (\n  (\"edge AI\" OR \"edge inference\" OR \"cloud-edge\" OR \"edge-cloud\")\n  AND (\"image classification\" OR \"image recognition\" OR \"computer vision\")\n)\nAND PUBYEAR &gt; 2018 AND PUBYEAR &lt; 2026\nAND (DOCTYPE(ar) OR DOCTYPE(cp) OR DOCTYPE(ch))\nAND LANGUAGE(english)\nSearch boundaries:\n\nPublication years: 2019–2025.\nDocument types: journal articles, conference papers, and book chapters.\nLanguage: English.\n\n\n\n3.2 Focused search query\nThe focused query introduces additional requirements for cloud computing and real-time performance.\nTITLE-ABS-KEY (\n  (\"edge AI\" OR \"edge inference\" OR \"edge computing\" OR \"edge-cloud\" OR \"cloud-edge\")\n  AND (\"cloud computing\" OR \"cloud inference\" OR \"cloud-based\")\n  AND (\"image classification\" OR \"image recognition\")\n  AND (\"real-time\" OR latency OR \"inference time\" OR \"response time\")\n)\nAND PUBYEAR &gt; 2020 AND PUBYEAR &lt; 2026\nAND (DOCTYPE(ar) OR DOCTYPE(cp) OR DOCTYPE(ch))\nAND LANGUAGE(english)\nSearch boundaries:\n\nPublication years: 2021–2025.\nDocument types: journal articles, conference papers, and book chapters.\nLanguage: English.\n\n\n\n3.3 Search execution\nBoth queries were executed in Scopus on 13 October 2026. The broad search was performed first, followed by the focused search.\nThe original methodology documentation reported 762 broad records and 46 focused records. The working CSV files currently used in this project contain 760 and 45 records, respectively. These differences are retained as a data-provenance issue requiring verification.\n\n\n3.4 Search-window validation\nThe focused query specifies a publication period of 2021–2025. However, the current focused CSV contains 9 records dated 2019–2020.\nThese records fall outside the specified publication-year filter. They are retained in the current analysis for transparency, but this discrepancy must be investigated before the dataset is treated as final."
+  },
+  {
+    "objectID": "methodology.html#dataset-selection",
+    "href": "methodology.html#dataset-selection",
+    "title": "Research Methodology",
+    "section": "4 Dataset selection",
+    "text": "4 Dataset selection\nTwo datasets were used:\n\n\n\n\n\n\n\n\nDataset\nNumber of records\nPurpose\n\n\n\n\nBroad\n760\nCovers the wider Cloud AI and Edge AI research area\n\n\nFocused\n45\nConcentrates on image classification and computer vision\n\n\n\nThe broad dataset provides an overview of the research landscape, while the focused dataset enables a more specific examination of publications related to the research topic."
+  },
+  {
+    "objectID": "methodology.html#data-preparation",
+    "href": "methodology.html#data-preparation",
+    "title": "Research Methodology",
+    "section": "5 Data preparation",
+    "text": "5 Data preparation\nThe datasets were imported into R using the readr package and processed using the bibliometrix package.\nThe preparation and validation process included:\n\nImporting the Scopus CSV exports.\nChecking the dimensions of each dataset.\nIdentifying missing metadata values.\nChecking for missing and duplicated Scopus EIDs.\nComparing publication years and document types.\nIdentifying records shared between the two datasets.\nConverting the records into the format required by Bibliometrix."
+  },
+  {
+    "objectID": "methodology.html#data-validation-and-dataset-overlap",
+    "href": "methodology.html#data-validation-and-dataset-overlap",
+    "title": "Research Methodology",
+    "section": "6 Data validation and dataset overlap",
+    "text": "6 Data validation and dataset overlap\nSeveral validation checks were performed to assess the quality and consistency of the imported datasets.\n\n6.1 Dataset integrity\nThe following checks were performed:\n\n\n\nValidation check\nBroad dataset\nFocused dataset\n\n\n\n\nTotal records\n760\n45\n\n\nMissing Scopus EIDs\n0\n0\n\n\nDuplicate Scopus EIDs\n0\n0\n\n\nDuplicate normalized titles\n1\n1\n\n\n\nBoth datasets contain unique Scopus EIDs, with no missing identifiers. However, each dataset contains one potential repeated publication title identified through title normalization. These records should be inspected before any duplicate removal is considered.\n\n\n6.2 Dataset overlap\nA comparison of Scopus EIDs identified 15 records shared between the broad and focused datasets.\nThis overlap is expected because the focused search targets a narrower research area that is partly covered by the broad search.\nThe two datasets are therefore analyzed separately rather than merged, preserving the distinction between the broader research landscape and the more specific research topic.\n\n\n6.3 Metadata completeness\nMissing metadata values were also examined.\nThe broad dataset contains 5,895 missing field values, while the focused dataset contains 327. These totals include optional bibliographic fields and should not be interpreted as missing publications.\nCore bibliographic fields, including publication title, authors, publication year, document type, language, and Scopus EID, are populated in both datasets.\n\n\n6.4 Validation limitations\nThe focused dataset contains 9 publications from 2019–2020, despite the original search query specifying a publication window of 2021–2025.\nThis discrepancy, together with the differences between the original search-result counts and the current CSV record counts, remains a limitation requiring further verification."
+  },
+  {
+    "objectID": "methodology.html#bibliometric-analysis",
+    "href": "methodology.html#bibliometric-analysis",
+    "title": "Research Methodology",
+    "section": "7 Bibliometric analysis",
+    "text": "7 Bibliometric analysis\nThe analysis examines the following indicators:\n\nAnnual scientific production\nMost productive authors\nMost relevant scientific sources\nMost cited documents\nCorresponding-author countries\nMost frequent author keywords\n\nThe analysis was conducted separately for the broad and focused datasets to allow comparison between the wider research landscape and the more specific research topic."
+  },
+  {
+    "objectID": "methodology.html#reproducibility",
+    "href": "methodology.html#reproducibility",
+    "title": "Research Methodology",
+    "section": "8 Reproducibility",
+    "text": "8 Reproducibility\nAll data processing and analysis operations are implemented in R scripts stored in the project’s scripts/ directory. Generated tables and visualizations are stored in the results/ directory."
+  },
+  {
+    "objectID": "reproducibility.html",
+    "href": "reproducibility.html",
+    "title": "Reproducibility",
+    "section": "",
+    "text": "The research workflow separates source data, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The raw Scopus exports are retained as source inputs. OpenRefine-curated CSV files are the inputs to the R pipeline."
+  },
+  {
+    "objectID": "reproducibility.html#overview",
+    "href": "reproducibility.html#overview",
+    "title": "Reproducibility",
+    "section": "",
+    "text": "The research workflow separates source data, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The raw Scopus exports are retained as source inputs. OpenRefine-curated CSV files are the inputs to the R pipeline."
+  },
+  {
+    "objectID": "reproducibility.html#project-structure",
+    "href": "reproducibility.html#project-structure",
+    "title": "Reproducibility",
+    "section": "2 Project structure",
+    "text": "2 Project structure\ncloud-edge-ai-research/\n├── data/\n│   ├── scopus_broad.csv\n│   ├── scopus_focused.csv\n│   └── processed/\n│       ├── scopus_broad_cleaned.csv\n│       ├── scopus_focused_cleaned.csv\n│       └── bibliometrix/\n├── scripts/\n│   ├── 01_import_data.R\n│   ├── 02_data_quality.R\n│   ├── 03_dataset_comparison.R\n│   ├── 04_export_validation.R\n│   ├── 05_bibliometric_analysis.R\n│   ├── 06_export_bibliometric_tables.R\n│   └── 07_generate_figures.R\n├── results/\n├── documentation/\n├── website/\n└── renv.lock"
+  },
+  {
+    "objectID": "reproducibility.html#data-curation",
+    "href": "reproducibility.html#data-curation",
+    "title": "Reproducibility",
+    "section": "3 Data curation",
+    "text": "3 Data curation\nOpenRefine was used to inspect and normalize author keywords, index keywords, affiliation strings, and whitespace in author fields. The keyword and affiliation fields were temporarily split for value-level inspection and then rejoined with semicolon separators, preserving one publication per row. Scopus author identifiers were retained. The curation procedure and limitations are recorded in documentation/openrefine_cleaning.md."
+  },
+  {
+    "objectID": "reproducibility.html#conversion-and-analysis",
+    "href": "reproducibility.html#conversion-and-analysis",
+    "title": "Reproducibility",
+    "section": "4 Conversion and analysis",
+    "text": "4 Conversion and analysis\nThe first R step is scripts/01_import_data.R. It reads the two OpenRefine CSV exports from data/processed/ and converts them using bibliometrix::convert2df(dbsource = \"scopus\", format = \"csv\"). The converted Bibliometrix data frames are saved as RDS intermediates in data/processed/bibliometrix/.\nScripts 02–04 assess data quality, compare the curated datasets, and export validation tables. Script 05 runs biblioAnalysis() on the converted data. Script 06 exports Bibliometrix summary tables, and Script 07 generates figures.\nRun the scripts from the project root in numerical order:\nsource(\"scripts/01_import_data.R\")\nsource(\"scripts/02_data_quality.R\")\nsource(\"scripts/03_dataset_comparison.R\")\nsource(\"scripts/04_export_validation.R\")\nsource(\"scripts/05_bibliometric_analysis.R\")\nsource(\"scripts/06_export_bibliometric_tables.R\")\nsource(\"scripts/07_generate_figures.R\")"
+  },
+  {
+    "objectID": "reproducibility.html#software-and-dependencies",
+    "href": "reproducibility.html#software-and-dependencies",
+    "title": "Reproducibility",
+    "section": "5 Software and dependencies",
+    "text": "5 Software and dependencies\nThe workflow uses R, Bibliometrix, readr, dplyr, tidyr, ggplot2, here, Quarto, and renv. Restore the project environment with renv::restore()."
+  },
+  {
+    "objectID": "reproducibility.html#data-availability-and-licensing",
+    "href": "reproducibility.html#data-availability-and-licensing",
+    "title": "Reproducibility",
+    "section": "6 Data availability and licensing",
+    "text": "6 Data availability and licensing\nScopus records may be subject to database licensing restrictions. Raw and curated bibliographic CSV files are excluded from version control by default. A reproducer must have authorized access to the data and follow the documented curation procedure."
+  },
+  {
     "objectID": "results.html",
     "href": "results.html",
     "title": "Bibliometric Results",
@@ -145,117 +257,5 @@
     "title": "Comparative Analysis of Cloud and Edge AI",
     "section": "4 Website structure",
     "text": "4 Website structure\nUse the navigation bar to explore the research methodology, bibliometric results, and reproducibility information."
-  },
-  {
-    "objectID": "reproducibility.html",
-    "href": "reproducibility.html",
-    "title": "Reproducibility",
-    "section": "",
-    "text": "This project follows a reproducible research workflow. Data processing, bibliometric analysis, and visualization are implemented using R scripts.\nThe project structure separates source data, analysis scripts, generated results, and documentation."
-  },
-  {
-    "objectID": "reproducibility.html#overview",
-    "href": "reproducibility.html#overview",
-    "title": "Reproducibility",
-    "section": "",
-    "text": "This project follows a reproducible research workflow. Data processing, bibliometric analysis, and visualization are implemented using R scripts.\nThe project structure separates source data, analysis scripts, generated results, and documentation."
-  },
-  {
-    "objectID": "reproducibility.html#project-structure",
-    "href": "reproducibility.html#project-structure",
-    "title": "Reproducibility",
-    "section": "2 Project structure",
-    "text": "2 Project structure\nThe main project directories are organized as follows:\ncloud-edge-ai-research/\n├── data/\n│   ├── scopus_broad.csv\n│   └── scopus_focused.csv\n├── scripts/\n│   ├── 01_import_data.R\n│   ├── 02_data_quality.R\n│   ├── 03_dataset_comparison.R\n│   ├── 04_export_validation.R\n│   ├── 05_bibliometric_analysis.R\n│   ├── 06_export_bibliometric_tables.R\n│   └── 07_generate_figures.R\n├── results/\n│   ├── tables/\n│   ├── figures/\n│   ├── broad_bibliometric_results.rds\n│   └── focused_bibliometric_results.rds\n├── documentation/\n├── website/\n├── renv.lock\n└── setup.R"
-  },
-  {
-    "objectID": "reproducibility.html#software-and-dependencies",
-    "href": "reproducibility.html#software-and-dependencies",
-    "title": "Reproducibility",
-    "section": "3 Software and dependencies",
-    "text": "3 Software and dependencies\nThe analysis uses the following tools:\n\n\n\nTool\nPurpose\n\n\n\n\nR\nData processing and analysis\n\n\nBibliometrix\nBibliometric analysis\n\n\nTidyverse\nData manipulation and visualization\n\n\nQuarto\nResearch documentation and website\n\n\nrenv\nR package dependency management\n\n\nGit\nVersion control\n\n\n\nThe renv.lock file records the R package environment used by the project."
-  },
-  {
-    "objectID": "reproducibility.html#reproducing-the-analysis",
-    "href": "reproducibility.html#reproducing-the-analysis",
-    "title": "Reproducibility",
-    "section": "4 Reproducing the analysis",
-    "text": "4 Reproducing the analysis\nTo reproduce the analysis on another computer:\n\nInstall R and Quarto.\nObtain the project repository.\nOpen the project in RStudio or Positron.\nRestore the package environment using renv.\nEnsure the Scopus CSV files are available in the data/ directory.\nExecute the R scripts in numerical order.\n\nTo restore the R environment, run:\nrenv::restore()\nTo execute an individual analysis script, run:\nsource(\"scripts/01_import_data.R\")\nContinue with the remaining scripts in numerical order."
-  },
-  {
-    "objectID": "reproducibility.html#generated-outputs",
-    "href": "reproducibility.html#generated-outputs",
-    "title": "Reproducibility",
-    "section": "5 Generated outputs",
-    "text": "5 Generated outputs\nThe analysis produces:\n\nDataset validation and comparison tables.\nBibliometric summary tables.\nPublication and citation statistics.\nGraphical visualizations of research trends.\nRDS files containing Bibliometrix analysis objects.\n\nGenerated outputs are stored in the results/ directory."
-  },
-  {
-    "objectID": "reproducibility.html#version-control-and-project-sharing",
-    "href": "reproducibility.html#version-control-and-project-sharing",
-    "title": "Reproducibility",
-    "section": "6 Version control and project sharing",
-    "text": "6 Version control and project sharing\nGit is used to track changes to the analysis scripts, documentation, and website.\nThe project is intended to be published in a GitHub repository, allowing the research workflow and its documentation to be inspected and reproduced.\nAccess to the original Scopus exports may be subject to database licensing and redistribution restrictions. Therefore, the availability of raw data must be considered separately from the availability of scripts and analysis outputs."
-  },
-  {
-    "objectID": "methodology.html",
-    "href": "methodology.html",
-    "title": "Research Methodology",
-    "section": "",
-    "text": "This study uses a bibliometric research approach to examine scientific publications related to Cloud AI, Edge AI, and real-time image classification.\nThe analysis is based on bibliographic metadata retrieved from the Scopus database. Two datasets were prepared to examine the research area at different levels of specificity."
-  },
-  {
-    "objectID": "methodology.html#research-design",
-    "href": "methodology.html#research-design",
-    "title": "Research Methodology",
-    "section": "",
-    "text": "This study uses a bibliometric research approach to examine scientific publications related to Cloud AI, Edge AI, and real-time image classification.\nThe analysis is based on bibliographic metadata retrieved from the Scopus database. Two datasets were prepared to examine the research area at different levels of specificity."
-  },
-  {
-    "objectID": "methodology.html#data-source",
-    "href": "methodology.html#data-source",
-    "title": "Research Methodology",
-    "section": "2 Data source",
-    "text": "2 Data source\nScopus was selected as the bibliographic data source. The exported records contain metadata such as:\n\nAuthors and publication titles\nPublication year\nSource title\nAbstract and author keywords\nReferences and citation counts\nDocument type and country information\nDOI and Scopus EID identifiers"
-  },
-  {
-    "objectID": "methodology.html#search-strategy",
-    "href": "methodology.html#search-strategy",
-    "title": "Research Methodology",
-    "section": "3 Search strategy",
-    "text": "3 Search strategy\nThe bibliographic search was conducted using the Scopus Advanced Search interface. The TITLE-ABS-KEY field was used to search publication titles, abstracts, and keywords.\nTwo complementary search queries were designed. The broad search aimed to capture the wider Edge AI and computer-vision research landscape, while the focused search added cloud-computing and real-time performance requirements.\n\n3.1 Broad search query\nThe broad query combines edge-related concepts with image classification and computer vision.\nTITLE-ABS-KEY (\n  (\"edge AI\" OR \"edge inference\" OR \"cloud-edge\" OR \"edge-cloud\")\n  AND (\"image classification\" OR \"image recognition\" OR \"computer vision\")\n)\nAND PUBYEAR &gt; 2018 AND PUBYEAR &lt; 2026\nAND (DOCTYPE(ar) OR DOCTYPE(cp) OR DOCTYPE(ch))\nAND LANGUAGE(english)\nSearch boundaries:\n\nPublication years: 2019–2025.\nDocument types: journal articles, conference papers, and book chapters.\nLanguage: English.\n\n\n\n3.2 Focused search query\nThe focused query introduces additional requirements for cloud computing and real-time performance.\nTITLE-ABS-KEY (\n  (\"edge AI\" OR \"edge inference\" OR \"edge computing\" OR \"edge-cloud\" OR \"cloud-edge\")\n  AND (\"cloud computing\" OR \"cloud inference\" OR \"cloud-based\")\n  AND (\"image classification\" OR \"image recognition\")\n  AND (\"real-time\" OR latency OR \"inference time\" OR \"response time\")\n)\nAND PUBYEAR &gt; 2020 AND PUBYEAR &lt; 2026\nAND (DOCTYPE(ar) OR DOCTYPE(cp) OR DOCTYPE(ch))\nAND LANGUAGE(english)\nSearch boundaries:\n\nPublication years: 2021–2025.\nDocument types: journal articles, conference papers, and book chapters.\nLanguage: English.\n\n\n\n3.3 Search execution\nBoth queries were executed in Scopus on 13 October 2026. The broad search was performed first, followed by the focused search.\nThe original methodology documentation reported 762 broad records and 46 focused records. The working CSV files currently used in this project contain 760 and 45 records, respectively. These differences are retained as a data-provenance issue requiring verification.\n\n\n3.4 Search-window validation\nThe focused query specifies a publication period of 2021–2025. However, the current focused CSV contains 9 records dated 2019–2020.\nThese records fall outside the specified publication-year filter. They are retained in the current analysis for transparency, but this discrepancy must be investigated before the dataset is treated as final."
-  },
-  {
-    "objectID": "methodology.html#dataset-selection",
-    "href": "methodology.html#dataset-selection",
-    "title": "Research Methodology",
-    "section": "4 Dataset selection",
-    "text": "4 Dataset selection\nTwo datasets were used:\n\n\n\n\n\n\n\n\nDataset\nNumber of records\nPurpose\n\n\n\n\nBroad\n760\nCovers the wider Cloud AI and Edge AI research area\n\n\nFocused\n45\nConcentrates on image classification and computer vision\n\n\n\nThe broad dataset provides an overview of the research landscape, while the focused dataset enables a more specific examination of publications related to the research topic."
-  },
-  {
-    "objectID": "methodology.html#data-preparation",
-    "href": "methodology.html#data-preparation",
-    "title": "Research Methodology",
-    "section": "5 Data preparation",
-    "text": "5 Data preparation\nThe datasets were imported into R using the readr package and processed using the bibliometrix package.\nThe preparation and validation process included:\n\nImporting the Scopus CSV exports.\nChecking the dimensions of each dataset.\nIdentifying missing metadata values.\nChecking for missing and duplicated Scopus EIDs.\nComparing publication years and document types.\nIdentifying records shared between the two datasets.\nConverting the records into the format required by Bibliometrix."
-  },
-  {
-    "objectID": "methodology.html#data-validation-and-dataset-overlap",
-    "href": "methodology.html#data-validation-and-dataset-overlap",
-    "title": "Research Methodology",
-    "section": "6 Data validation and dataset overlap",
-    "text": "6 Data validation and dataset overlap\nSeveral validation checks were performed to assess the quality and consistency of the imported datasets.\n\n6.1 Dataset integrity\nThe following checks were performed:\n\n\n\nValidation check\nBroad dataset\nFocused dataset\n\n\n\n\nTotal records\n760\n45\n\n\nMissing Scopus EIDs\n0\n0\n\n\nDuplicate Scopus EIDs\n0\n0\n\n\nDuplicate normalized titles\n1\n1\n\n\n\nBoth datasets contain unique Scopus EIDs, with no missing identifiers. However, each dataset contains one potential repeated publication title identified through title normalization. These records should be inspected before any duplicate removal is considered.\n\n\n6.2 Dataset overlap\nA comparison of Scopus EIDs identified 15 records shared between the broad and focused datasets.\nThis overlap is expected because the focused search targets a narrower research area that is partly covered by the broad search.\nThe two datasets are therefore analyzed separately rather than merged, preserving the distinction between the broader research landscape and the more specific research topic.\n\n\n6.3 Metadata completeness\nMissing metadata values were also examined.\nThe broad dataset contains 5,895 missing field values, while the focused dataset contains 327. These totals include optional bibliographic fields and should not be interpreted as missing publications.\nCore bibliographic fields, including publication title, authors, publication year, document type, language, and Scopus EID, are populated in both datasets.\n\n\n6.4 Validation limitations\nThe focused dataset contains 9 publications from 2019–2020, despite the original search query specifying a publication window of 2021–2025.\nThis discrepancy, together with the differences between the original search-result counts and the current CSV record counts, remains a limitation requiring further verification."
-  },
-  {
-    "objectID": "methodology.html#bibliometric-analysis",
-    "href": "methodology.html#bibliometric-analysis",
-    "title": "Research Methodology",
-    "section": "7 Bibliometric analysis",
-    "text": "7 Bibliometric analysis\nThe analysis examines the following indicators:\n\nAnnual scientific production\nMost productive authors\nMost relevant scientific sources\nMost cited documents\nCorresponding-author countries\nMost frequent author keywords\n\nThe analysis was conducted separately for the broad and focused datasets to allow comparison between the wider research landscape and the more specific research topic."
-  },
-  {
-    "objectID": "methodology.html#reproducibility",
-    "href": "methodology.html#reproducibility",
-    "title": "Research Methodology",
-    "section": "8 Reproducibility",
-    "text": "8 Reproducibility\nAll data processing and analysis operations are implemented in R scripts stored in the project’s scripts/ directory. Generated tables and visualizations are stored in the results/ directory."
   }
 ]

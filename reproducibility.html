@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -78,10 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -164,10 +164,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">1</span> Overview</a></li>
   <li><a href="#project-structure" id="toc-project-structure" class="nav-link" data-scroll-target="#project-structure"><span class="header-section-number">2</span> Project structure</a></li>
-  <li><a href="#software-and-dependencies" id="toc-software-and-dependencies" class="nav-link" data-scroll-target="#software-and-dependencies"><span class="header-section-number">3</span> Software and dependencies</a></li>
-  <li><a href="#reproducing-the-analysis" id="toc-reproducing-the-analysis" class="nav-link" data-scroll-target="#reproducing-the-analysis"><span class="header-section-number">4</span> Reproducing the analysis</a></li>
-  <li><a href="#generated-outputs" id="toc-generated-outputs" class="nav-link" data-scroll-target="#generated-outputs"><span class="header-section-number">5</span> Generated outputs</a></li>
-  <li><a href="#version-control-and-project-sharing" id="toc-version-control-and-project-sharing" class="nav-link" data-scroll-target="#version-control-and-project-sharing"><span class="header-section-number">6</span> Version control and project sharing</a></li>
+  <li><a href="#data-curation" id="toc-data-curation" class="nav-link" data-scroll-target="#data-curation"><span class="header-section-number">3</span> Data curation</a></li>
+  <li><a href="#conversion-and-analysis" id="toc-conversion-and-analysis" class="nav-link" data-scroll-target="#conversion-and-analysis"><span class="header-section-number">4</span> Conversion and analysis</a></li>
+  <li><a href="#software-and-dependencies" id="toc-software-and-dependencies" class="nav-link" data-scroll-target="#software-and-dependencies"><span class="header-section-number">5</span> Software and dependencies</a></li>
+  <li><a href="#data-availability-and-licensing" id="toc-data-availability-and-licensing" class="nav-link" data-scroll-target="#data-availability-and-licensing"><span class="header-section-number">6</span> Data availability and licensing</a></li>
   </ul>
 </nav>
     </div>
@@ -195,16 +195,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="overview" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="overview"><span class="header-section-number">1</span> Overview</h2>
-<p>This project follows a reproducible research workflow. Data processing, bibliometric analysis, and visualization are implemented using R scripts.</p>
-<p>The project structure separates source data, analysis scripts, generated results, and documentation.</p>
+<p>The research workflow separates source data, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The raw Scopus exports are retained as source inputs. OpenRefine-curated CSV files are the inputs to the R pipeline.</p>
 </section>
 <section id="project-structure" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="project-structure"><span class="header-section-number">2</span> Project structure</h2>
-<p>The main project directories are organized as follows:</p>
 <pre class="text"><code>cloud-edge-ai-research/
 ├── data/
 │   ├── scopus_broad.csv
-│   └── scopus_focused.csv
+│   ├── scopus_focused.csv
+│   └── processed/
+│       ├── scopus_broad_cleaned.csv
+│       ├── scopus_focused_cleaned.csv
+│       └── bibliometrix/
 ├── scripts/
 │   ├── 01_import_data.R
 │   ├── 02_data_quality.R
@@ -214,88 +216,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 │   ├── 06_export_bibliometric_tables.R
 │   └── 07_generate_figures.R
 ├── results/
-│   ├── tables/
-│   ├── figures/
-│   ├── broad_bibliometric_results.rds
-│   └── focused_bibliometric_results.rds
 ├── documentation/
 ├── website/
-├── renv.lock
-└── setup.R</code></pre>
+└── renv.lock</code></pre>
 </section>
-<section id="software-and-dependencies" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="software-and-dependencies"><span class="header-section-number">3</span> Software and dependencies</h2>
-<p>The analysis uses the following tools:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Tool</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>R</td>
-<td>Data processing and analysis</td>
-</tr>
-<tr class="even">
-<td>Bibliometrix</td>
-<td>Bibliometric analysis</td>
-</tr>
-<tr class="odd">
-<td>Tidyverse</td>
-<td>Data manipulation and visualization</td>
-</tr>
-<tr class="even">
-<td>Quarto</td>
-<td>Research documentation and website</td>
-</tr>
-<tr class="odd">
-<td>renv</td>
-<td>R package dependency management</td>
-</tr>
-<tr class="even">
-<td>Git</td>
-<td>Version control</td>
-</tr>
-</tbody>
-</table>
-<p>The <code>renv.lock</code> file records the R package environment used by the project.</p>
+<section id="data-curation" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="data-curation"><span class="header-section-number">3</span> Data curation</h2>
+<p>OpenRefine was used to inspect and normalize author keywords, index keywords, affiliation strings, and whitespace in author fields. The keyword and affiliation fields were temporarily split for value-level inspection and then rejoined with semicolon separators, preserving one publication per row. Scopus author identifiers were retained. The curation procedure and limitations are recorded in <code>documentation/openrefine_cleaning.md</code>.</p>
 </section>
-<section id="reproducing-the-analysis" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="reproducing-the-analysis"><span class="header-section-number">4</span> Reproducing the analysis</h2>
-<p>To reproduce the analysis on another computer:</p>
-<ol type="1">
-<li>Install R and Quarto.</li>
-<li>Obtain the project repository.</li>
-<li>Open the project in RStudio or Positron.</li>
-<li>Restore the package environment using <code>renv</code>.</li>
-<li>Ensure the Scopus CSV files are available in the <code>data/</code> directory.</li>
-<li>Execute the R scripts in numerical order.</li>
-</ol>
-<p>To restore the R environment, run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>renv<span class="sc">::</span><span class="fu">restore</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>To execute an individual analysis script, run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/01_import_data.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Continue with the remaining scripts in numerical order.</p>
+<section id="conversion-and-analysis" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="conversion-and-analysis"><span class="header-section-number">4</span> Conversion and analysis</h2>
+<p>The first R step is <code>scripts/01_import_data.R</code>. It reads the two OpenRefine CSV exports from <code>data/processed/</code> and converts them using <code>bibliometrix::convert2df(dbsource = "scopus", format = "csv")</code>. The converted Bibliometrix data frames are saved as RDS intermediates in <code>data/processed/bibliometrix/</code>.</p>
+<p>Scripts 02–04 assess data quality, compare the curated datasets, and export validation tables. Script 05 runs <code>biblioAnalysis()</code> on the converted data. Script 06 exports Bibliometrix summary tables, and Script 07 generates figures.</p>
+<p>Run the scripts from the project root in numerical order:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/01_import_data.R"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/02_data_quality.R"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/03_dataset_comparison.R"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/04_export_validation.R"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/05_bibliometric_analysis.R"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/06_export_bibliometric_tables.R"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/07_generate_figures.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="generated-outputs" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="generated-outputs"><span class="header-section-number">5</span> Generated outputs</h2>
-<p>The analysis produces:</p>
-<ul>
-<li>Dataset validation and comparison tables.</li>
-<li>Bibliometric summary tables.</li>
-<li>Publication and citation statistics.</li>
-<li>Graphical visualizations of research trends.</li>
-<li>RDS files containing Bibliometrix analysis objects.</li>
-</ul>
-<p>Generated outputs are stored in the <code>results/</code> directory.</p>
+<section id="software-and-dependencies" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="software-and-dependencies"><span class="header-section-number">5</span> Software and dependencies</h2>
+<p>The workflow uses R, Bibliometrix, readr, dplyr, tidyr, ggplot2, here, Quarto, and renv. Restore the project environment with <code>renv::restore()</code>.</p>
 </section>
-<section id="version-control-and-project-sharing" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="version-control-and-project-sharing"><span class="header-section-number">6</span> Version control and project sharing</h2>
-<p>Git is used to track changes to the analysis scripts, documentation, and website.</p>
-<p>The project is intended to be published in a GitHub repository, allowing the research workflow and its documentation to be inspected and reproduced.</p>
-<p>Access to the original Scopus exports may be subject to database licensing and redistribution restrictions. Therefore, the availability of raw data must be considered separately from the availability of scripts and analysis outputs.</p>
+<section id="data-availability-and-licensing" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="data-availability-and-licensing"><span class="header-section-number">6</span> Data availability and licensing</h2>
+<p>Scopus records may be subject to database licensing restrictions. Raw and curated bibliographic CSV files are excluded from version control by default. A reproducer must have authorized access to the data and follow the documented curation procedure.</p>
 
 
 </section>
