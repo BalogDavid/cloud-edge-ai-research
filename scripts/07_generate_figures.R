@@ -5,35 +5,62 @@
 library(tidyverse)
 library(here)
 
-# Create a function for saving figures
+# --------------------------------------------------
+# 0. Figure output directory and saving function
+# --------------------------------------------------
+
+figure_dir <- here("results", "figures")
+
+if (!dir.exists(figure_dir)) {
+  dir.create(figure_dir, recursive = TRUE)
+}
+
 save_plot <- function(plot, filename, width = 10, height = 6) {
   ggsave(
-    filename = here("results", "figures", filename),
+    filename = file.path(figure_dir, filename),
     plot = plot,
     width = width,
     height = height,
     dpi = 300
   )
+
+  cat("Saved:", filename, "\n")
 }
 
-# Load exported tables
-broad_years <- read_csv(
-  here("results", "tables", "broad_annualproduction.csv"),
-  show_col_types = FALSE
-)
-
-focused_years <- read_csv(
-  here("results", "tables", "focused_annualproduction.csv"),
-  show_col_types = FALSE
-)
-
+# --------------------------------------------------
 # 1. Annual scientific production
-years <- bind_rows(
-  broad_years %>% mutate(Dataset = "Broad"),
-  focused_years %>% mutate(Dataset = "Focused")
+# --------------------------------------------------
+
+cat("\nGenerating annual scientific production...\n")
+
+broad_years <- read.csv(
+  here("results", "tables", "broad_annualproduction.csv"),
+  check.names = FALSE
 )
 
-p1 <- ggplot(years, aes(x = Year, y = Articles, fill = Dataset)) +
+focused_years <- read.csv(
+  here("results", "tables", "focused_annualproduction.csv"),
+  check.names = FALSE
+)
+
+# Construct a clean data frame with unique column names.
+years <- rbind(
+  data.frame(
+    Year = as.integer(broad_years[[1]]),
+    Articles = as.numeric(broad_years[[2]]),
+    Dataset = "Broad"
+  ),
+  data.frame(
+    Year = as.integer(focused_years[[1]]),
+    Articles = as.numeric(focused_years[[2]]),
+    Dataset = "Focused"
+  )
+)
+
+p1 <- ggplot(
+  years,
+  aes(x = Year, y = Articles, fill = Dataset)
+) +
   geom_col(position = "dodge") +
   labs(
     title = "Annual Scientific Production",
@@ -41,19 +68,23 @@ p1 <- ggplot(years, aes(x = Year, y = Articles, fill = Dataset)) +
     y = "Number of publications",
     fill = "Dataset"
   ) +
+  scale_x_continuous(
+    breaks = sort(unique(years$Year))
+  ) +
   theme_minimal()
 
 save_plot(p1, "annual_scientific_production.png")
 
+# --------------------------------------------------
 # 2. Most relevant sources
+# --------------------------------------------------
+
+cat("\nGenerating most relevant sources...\n")
+
 broad_sources <- read_csv(
   here("results", "tables", "broad_mostrelsources.csv"),
-  show_col_types = FALSE
-)
-
-focused_sources <- read_csv(
-  here("results", "tables", "focused_mostrelsources.csv"),
-  show_col_types = FALSE
+  show_col_types = FALSE,
+  name_repair = "unique"
 )
 
 source_col <- names(broad_sources)[1]
@@ -62,7 +93,10 @@ article_col <- names(broad_sources)[2]
 p2 <- ggplot(
   broad_sources,
   aes(
-    x = reorder(.data[[source_col]], .data[[article_col]]),
+    x = reorder(
+      .data[[source_col]],
+      .data[[article_col]]
+    ),
     y = .data[[article_col]]
   )
 ) +
@@ -77,10 +111,16 @@ p2 <- ggplot(
 
 save_plot(p2, "broad_top_sources.png", 11, 7)
 
+# --------------------------------------------------
 # 3. Most productive authors
+# --------------------------------------------------
+
+cat("\nGenerating most productive authors...\n")
+
 broad_authors <- read_csv(
   here("results", "tables", "broad_mostprodauthors.csv"),
-  show_col_types = FALSE
+  show_col_types = FALSE,
+  name_repair = "unique"
 )
 
 author_col <- names(broad_authors)[1]
@@ -89,7 +129,10 @@ count_col <- names(broad_authors)[2]
 p3 <- ggplot(
   broad_authors,
   aes(
-    x = reorder(.data[[author_col]], .data[[count_col]]),
+    x = reorder(
+      .data[[author_col]],
+      .data[[count_col]]
+    ),
     y = .data[[count_col]]
   )
 ) +
@@ -104,10 +147,16 @@ p3 <- ggplot(
 
 save_plot(p3, "broad_top_authors.png")
 
+# --------------------------------------------------
 # 4. Most frequent author keywords
+# --------------------------------------------------
+
+cat("\nGenerating most relevant keywords...\n")
+
 broad_keywords <- read_csv(
   here("results", "tables", "broad_mostrelkeywords.csv"),
-  show_col_types = FALSE
+  show_col_types = FALSE,
+  name_repair = "unique"
 )
 
 keyword_col <- names(broad_keywords)[1]
@@ -116,7 +165,10 @@ keyword_count_col <- names(broad_keywords)[2]
 p4 <- ggplot(
   broad_keywords,
   aes(
-    x = reorder(.data[[keyword_col]], .data[[keyword_count_col]]),
+    x = reorder(
+      .data[[keyword_col]],
+      .data[[keyword_count_col]]
+    ),
     y = .data[[keyword_count_col]]
   )
 ) +
@@ -131,10 +183,16 @@ p4 <- ggplot(
 
 save_plot(p4, "broad_top_keywords.png")
 
+# --------------------------------------------------
 # 5. Corresponding-author countries
+# --------------------------------------------------
+
+cat("\nGenerating country production chart...\n")
+
 broad_countries <- read_csv(
   here("results", "tables", "broad_mostprodcountries.csv"),
-  show_col_types = FALSE
+  show_col_types = FALSE,
+  name_repair = "unique"
 )
 
 p5 <- ggplot(
@@ -155,10 +213,16 @@ p5 <- ggplot(
 
 save_plot(p5, "broad_top_countries.png")
 
+# --------------------------------------------------
 # 6. Most cited documents
+# --------------------------------------------------
+
+cat("\nGenerating most cited documents...\n")
+
 broad_citations <- read_csv(
   here("results", "tables", "broad_mostcitedpapers.csv"),
-  show_col_types = FALSE
+  show_col_types = FALSE,
+  name_repair = "unique"
 )
 
 p6 <- ggplot(
@@ -179,4 +243,11 @@ p6 <- ggplot(
 
 save_plot(p6, "broad_top_cited_documents.png", 12, 8)
 
-cat("\nAll visualizations generated successfully.\n")
+# --------------------------------------------------
+# 7. Completion
+# --------------------------------------------------
+
+cat("\n------------------------------------------\n")
+cat("All visualizations generated successfully.\n")
+cat("Output directory:", figure_dir, "\n")
+cat("------------------------------------------\n")

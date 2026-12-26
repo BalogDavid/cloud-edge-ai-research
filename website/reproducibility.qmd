@@ -1,23 +1,22 @@
-
 ---
 title: "Reproducibility"
 ---
 
 ## Overview
 
-This project follows a reproducible research workflow. Data processing, bibliometric analysis, and visualization are implemented using R scripts.
-
-The project structure separates source data, analysis scripts, generated results, and documentation.
+The research workflow separates source data, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The raw Scopus exports are retained as source inputs. OpenRefine-curated CSV files are the inputs to the R pipeline.
 
 ## Project structure
-
-The main project directories are organized as follows:
 
 ```text
 cloud-edge-ai-research/
 ├── data/
 │   ├── scopus_broad.csv
-│   └── scopus_focused.csv
+│   ├── scopus_focused.csv
+│   └── processed/
+│       ├── scopus_broad_cleaned.csv
+│       ├── scopus_focused_cleaned.csv
+│       └── bibliometrix/
 ├── scripts/
 │   ├── 01_import_data.R
 │   ├── 02_data_quality.R
@@ -27,72 +26,37 @@ cloud-edge-ai-research/
 │   ├── 06_export_bibliometric_tables.R
 │   └── 07_generate_figures.R
 ├── results/
-│   ├── tables/
-│   ├── figures/
-│   ├── broad_bibliometric_results.rds
-│   └── focused_bibliometric_results.rds
 ├── documentation/
 ├── website/
-├── renv.lock
-└── setup.R
+└── renv.lock
+```
+
+## Data curation
+
+OpenRefine was used to inspect and normalize author keywords, index keywords, affiliation strings, and whitespace in author fields. The keyword and affiliation fields were temporarily split for value-level inspection and then rejoined with semicolon separators, preserving one publication per row. Scopus author identifiers were retained. The curation procedure and limitations are recorded in `documentation/openrefine_cleaning.md`.
+
+## Conversion and analysis
+
+The first R step is `scripts/01_import_data.R`. It reads the two OpenRefine CSV exports from `data/processed/` and converts them using `bibliometrix::convert2df(dbsource = "scopus", format = "csv")`. The converted Bibliometrix data frames are saved as RDS intermediates in `data/processed/bibliometrix/`.
+
+Scripts 02–04 assess data quality, compare the curated datasets, and export validation tables. Script 05 runs `biblioAnalysis()` on the converted data. Script 06 exports Bibliometrix summary tables, and Script 07 generates figures.
+
+Run the scripts from the project root in numerical order:
+
+```r
+source("scripts/01_import_data.R")
+source("scripts/02_data_quality.R")
+source("scripts/03_dataset_comparison.R")
+source("scripts/04_export_validation.R")
+source("scripts/05_bibliometric_analysis.R")
+source("scripts/06_export_bibliometric_tables.R")
+source("scripts/07_generate_figures.R")
 ```
 
 ## Software and dependencies
 
-The analysis uses the following tools:
+The workflow uses R, Bibliometrix, readr, dplyr, tidyr, ggplot2, here, Quarto, and renv. Restore the project environment with `renv::restore()`.
 
-| Tool | Purpose |
-|---|---|
-| R | Data processing and analysis |
-| Bibliometrix | Bibliometric analysis |
-| Tidyverse | Data manipulation and visualization |
-| Quarto | Research documentation and website |
-| renv | R package dependency management |
-| Git | Version control |
+## Data availability and licensing
 
-The `renv.lock` file records the R package environment used by the project.
-
-## Reproducing the analysis
-
-To reproduce the analysis on another computer:
-
-1. Install R and Quarto.
-2. Obtain the project repository.
-3. Open the project in RStudio or Positron.
-4. Restore the package environment using `renv`.
-5. Ensure the Scopus CSV files are available in the `data/` directory.
-6. Execute the R scripts in numerical order.
-
-To restore the R environment, run:
-
-```r
-renv::restore()
-```
-
-To execute an individual analysis script, run:
-
-```r
-source("scripts/01_import_data.R")
-```
-
-Continue with the remaining scripts in numerical order.
-
-## Generated outputs
-
-The analysis produces:
-
-- Dataset validation and comparison tables.
-- Bibliometric summary tables.
-- Publication and citation statistics.
-- Graphical visualizations of research trends.
-- RDS files containing Bibliometrix analysis objects.
-
-Generated outputs are stored in the `results/` directory.
-
-## Version control and project sharing
-
-Git is used to track changes to the analysis scripts, documentation, and website.
-
-The project is intended to be published in a GitHub repository, allowing the research workflow and its documentation to be inspected and reproduced.
-
-Access to the original Scopus exports may be subject to database licensing and redistribution restrictions. Therefore, the availability of raw data must be considered separately from the availability of scripts and analysis outputs.
+Scopus records may be subject to database licensing restrictions. Raw and curated bibliographic CSV files are excluded from version control by default. A reproducer must have authorized access to the data and follow the documented curation procedure.

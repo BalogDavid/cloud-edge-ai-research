@@ -1,68 +1,37 @@
-
 # Cloud and Edge AI Research
-# Script 05: Bibliometric analysis
+# Script 05: Bibliometric analysis of OpenRefine-curated Bibliometrix data
+# Run after Script 01. Script 01 performs convert2df() on the curated CSV exports.
 
-library(bibliometrix)
-library(readr)
-library(here)
+suppressPackageStartupMessages({
+  library(bibliometrix)
+  library(here)
+})
 
-# Import Scopus datasets
-broad <- read_csv(
-  here("data", "scopus_broad.csv"),
-  show_col_types = FALSE
-)
+biblio_dir <- here("data", "processed", "bibliometrix")
+broad_file <- file.path(biblio_dir, "scopus_broad_bibliometrix.rds")
+focused_file <- file.path(biblio_dir, "scopus_focused_bibliometrix.rds")
 
-focused <- read_csv(
-  here("data", "scopus_focused.csv"),
-  show_col_types = FALSE
-)
+if (!file.exists(broad_file) || !file.exists(focused_file)) {
+  stop("Bibliometrix conversion files are missing. Run scripts/01_import_data.R first.", call. = FALSE)
+}
 
-# Convert Scopus data into bibliometrix format
-broad_data <- convert2df(
-  file = here("data", "scopus_broad.csv"),
-  dbsource = "scopus",
-  format = "csv"
-)
+broad_data <- readRDS(broad_file)
+focused_data <- readRDS(focused_file)
 
-focused_data <- convert2df(
-  file = here("data", "scopus_focused.csv"),
-  dbsource = "scopus",
-  format = "csv"
-)
+broad_results <- bibliometrix::biblioAnalysis(broad_data)
+focused_results <- bibliometrix::biblioAnalysis(focused_data)
 
-# Run bibliometric analysis
-broad_results <- biblioAnalysis(broad_data)
-focused_results <- biblioAnalysis(focused_data)
+broad_summary <- summary(broad_results, k = 10, pause = FALSE)
+focused_summary <- summary(focused_results, k = 10, pause = FALSE)
 
-# Generate summaries
-broad_summary <- summary(
-  broad_results,
-  k = 10,
-  pause = FALSE
-)
-
-focused_summary <- summary(
-  focused_results,
-  k = 10,
-  pause = FALSE
-)
-
-# Display summaries
 cat("\nBROAD DATASET BIBLIOMETRIC SUMMARY\n")
 print(broad_summary)
-
 cat("\nFOCUSED DATASET BIBLIOMETRIC SUMMARY\n")
 print(focused_summary)
 
-# Save analysis objects
-saveRDS(
-  broad_results,
-  here("results", "broad_bibliometric_results.rds")
-)
+results_dir <- here("results")
+dir.create(results_dir, recursive = TRUE, showWarnings = FALSE)
+saveRDS(broad_results, file.path(results_dir, "broad_bibliometric_results.rds"))
+saveRDS(focused_results, file.path(results_dir, "focused_bibliometric_results.rds"))
 
-saveRDS(
-  focused_results,
-  here("results", "focused_bibliometric_results.rds")
-)
-
-cat("\nBibliometric analysis completed.\n")
+cat("\nBibliometric analysis completed. Results saved in results/.\n")
