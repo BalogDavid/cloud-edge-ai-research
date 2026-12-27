@@ -1,5 +1,40 @@
 [
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Comparative Analysis of Cloud and Edge AI",
+    "section": "",
+    "text": "Artificial Intelligence (AI) is increasingly used for image classification and other computer vision tasks. Traditionally, these applications rely on cloud infrastructure for computational processing. However, Edge AI enables AI models to run closer to where data is generated, potentially reducing latency and dependence on network connectivity.\nThis research examines the relationship between cloud computing and edge computing in AI-based image classification, with particular attention to real-time applications.\nThe project includes a bibliometric analysis of scientific publications retrieved from Scopus. Two datasets are considered: a broad dataset covering the wider research area and a focused dataset targeting publications more directly related to image classification and computer vision."
+  },
+  {
+    "objectID": "index.html#project-overview",
+    "href": "index.html#project-overview",
+    "title": "Comparative Analysis of Cloud and Edge AI",
+    "section": "",
+    "text": "Artificial Intelligence (AI) is increasingly used for image classification and other computer vision tasks. Traditionally, these applications rely on cloud infrastructure for computational processing. However, Edge AI enables AI models to run closer to where data is generated, potentially reducing latency and dependence on network connectivity.\nThis research examines the relationship between cloud computing and edge computing in AI-based image classification, with particular attention to real-time applications.\nThe project includes a bibliometric analysis of scientific publications retrieved from Scopus. Two datasets are considered: a broad dataset covering the wider research area and a focused dataset targeting publications more directly related to image classification and computer vision."
+  },
+  {
+    "objectID": "index.html#research-objectives",
+    "href": "index.html#research-objectives",
+    "title": "Comparative Analysis of Cloud and Edge AI",
+    "section": "2 Research objectives",
+    "text": "2 Research objectives\nThe main objectives are:\n\nAnalyze the scientific production and publication trends in Cloud and Edge AI.\nIdentify the most productive authors, countries, and scientific sources.\nExamine the most frequently occurring author keywords and research topics.\nIdentify influential publications based on citation metrics.\nCompare the broad and focused datasets to understand how research trends differ.\nEstablish a foundation for a comparative investigation of cloud-based and edge-based AI for real-time image classification."
+  },
+  {
+    "objectID": "index.html#research-approach",
+    "href": "index.html#research-approach",
+    "title": "Comparative Analysis of Cloud and Edge AI",
+    "section": "3 Research approach",
+    "text": "3 Research approach\nThe research follows a reproducible bibliometric workflow using:\n\nScopus — scientific literature retrieval.\nR — data processing and statistical analysis.\nBibliometrix — bibliometric analysis.\nQuarto — documentation and website generation.\nrenv — R package environment management.\nGit and GitHub — version control and project sharing.\n\nAll analysis scripts and generated results are organized within the project repository."
+  },
+  {
+    "objectID": "index.html#website-structure",
+    "href": "index.html#website-structure",
+    "title": "Comparative Analysis of Cloud and Edge AI",
+    "section": "4 Website structure",
+    "text": "4 Website structure\nUse the navigation bar to explore the research methodology, bibliometric results, and reproducibility information."
+  },
+  {
     "objectID": "methodology.html",
     "href": "methodology.html",
     "title": "Research Methodology",
@@ -61,55 +96,6 @@
     "title": "Research Methodology",
     "section": "8 Reproducibility",
     "text": "8 Reproducibility\nAll data processing and analysis operations are implemented in R scripts stored in the project’s scripts/ directory. Generated tables and visualizations are stored in the results/ directory."
-  },
-  {
-    "objectID": "reproducibility.html",
-    "href": "reproducibility.html",
-    "title": "Reproducibility",
-    "section": "",
-    "text": "The research workflow separates source data, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The raw Scopus exports are retained as source inputs. OpenRefine-curated CSV files are the inputs to the R pipeline."
-  },
-  {
-    "objectID": "reproducibility.html#overview",
-    "href": "reproducibility.html#overview",
-    "title": "Reproducibility",
-    "section": "",
-    "text": "The research workflow separates source data, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The raw Scopus exports are retained as source inputs. OpenRefine-curated CSV files are the inputs to the R pipeline."
-  },
-  {
-    "objectID": "reproducibility.html#project-structure",
-    "href": "reproducibility.html#project-structure",
-    "title": "Reproducibility",
-    "section": "2 Project structure",
-    "text": "2 Project structure\ncloud-edge-ai-research/\n├── data/\n│   ├── scopus_broad.csv\n│   ├── scopus_focused.csv\n│   └── processed/\n│       ├── scopus_broad_cleaned.csv\n│       ├── scopus_focused_cleaned.csv\n│       └── bibliometrix/\n├── scripts/\n│   ├── 01_import_data.R\n│   ├── 02_data_quality.R\n│   ├── 03_dataset_comparison.R\n│   ├── 04_export_validation.R\n│   ├── 05_bibliometric_analysis.R\n│   ├── 06_export_bibliometric_tables.R\n│   └── 07_generate_figures.R\n├── results/\n├── documentation/\n├── website/\n└── renv.lock"
-  },
-  {
-    "objectID": "reproducibility.html#data-curation",
-    "href": "reproducibility.html#data-curation",
-    "title": "Reproducibility",
-    "section": "3 Data curation",
-    "text": "3 Data curation\nOpenRefine was used to inspect and normalize author keywords, index keywords, affiliation strings, and whitespace in author fields. The keyword and affiliation fields were temporarily split for value-level inspection and then rejoined with semicolon separators, preserving one publication per row. Scopus author identifiers were retained. The curation procedure and limitations are recorded in documentation/openrefine_cleaning.md."
-  },
-  {
-    "objectID": "reproducibility.html#conversion-and-analysis",
-    "href": "reproducibility.html#conversion-and-analysis",
-    "title": "Reproducibility",
-    "section": "4 Conversion and analysis",
-    "text": "4 Conversion and analysis\nThe first R step is scripts/01_import_data.R. It reads the two OpenRefine CSV exports from data/processed/ and converts them using bibliometrix::convert2df(dbsource = \"scopus\", format = \"csv\"). The converted Bibliometrix data frames are saved as RDS intermediates in data/processed/bibliometrix/.\nScripts 02–04 assess data quality, compare the curated datasets, and export validation tables. Script 05 runs biblioAnalysis() on the converted data. Script 06 exports Bibliometrix summary tables, and Script 07 generates figures.\nRun the scripts from the project root in numerical order:\nsource(\"scripts/01_import_data.R\")\nsource(\"scripts/02_data_quality.R\")\nsource(\"scripts/03_dataset_comparison.R\")\nsource(\"scripts/04_export_validation.R\")\nsource(\"scripts/05_bibliometric_analysis.R\")\nsource(\"scripts/06_export_bibliometric_tables.R\")\nsource(\"scripts/07_generate_figures.R\")"
-  },
-  {
-    "objectID": "reproducibility.html#software-and-dependencies",
-    "href": "reproducibility.html#software-and-dependencies",
-    "title": "Reproducibility",
-    "section": "5 Software and dependencies",
-    "text": "5 Software and dependencies\nThe workflow uses R, Bibliometrix, readr, dplyr, tidyr, ggplot2, here, Quarto, and renv. Restore the project environment with renv::restore()."
-  },
-  {
-    "objectID": "reproducibility.html#data-availability-and-licensing",
-    "href": "reproducibility.html#data-availability-and-licensing",
-    "title": "Reproducibility",
-    "section": "6 Data availability and licensing",
-    "text": "6 Data availability and licensing\nScopus records may be subject to database licensing restrictions. Raw and curated bibliographic CSV files are excluded from version control by default. A reproducer must have authorized access to the data and follow the documented curation procedure."
   },
   {
     "objectID": "results.html",
@@ -224,38 +210,52 @@
     "text": "15 Initial observations\nThe bibliometric results suggest that Edge AI and computer vision are closely connected research areas, with growing publication activity in the broader dataset.\nThe focused dataset provides a narrower view of image classification research. Its smaller size should be considered when interpreting its bibliometric indicators.\nThese findings describe publication patterns and citation activity; they do not, by themselves, establish whether cloud or edge architectures perform better in real-time image classification."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Comparative Analysis of Cloud and Edge AI",
+    "objectID": "reproducibility.html",
+    "href": "reproducibility.html",
+    "title": "Reproducibility",
     "section": "",
-    "text": "Artificial Intelligence (AI) is increasingly used for image classification and other computer vision tasks. Traditionally, these applications rely on cloud infrastructure for computational processing. However, Edge AI enables AI models to run closer to where data is generated, potentially reducing latency and dependence on network connectivity.\nThis research examines the relationship between cloud computing and edge computing in AI-based image classification, with particular attention to real-time applications.\nThe project includes a bibliometric analysis of scientific publications retrieved from Scopus. Two datasets are considered: a broad dataset covering the wider research area and a focused dataset targeting publications more directly related to image classification and computer vision."
+    "text": "The research workflow separates source data, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The raw Scopus exports are retained as source inputs. OpenRefine-curated CSV files are the inputs to the R pipeline."
   },
   {
-    "objectID": "index.html#project-overview",
-    "href": "index.html#project-overview",
-    "title": "Comparative Analysis of Cloud and Edge AI",
+    "objectID": "reproducibility.html#overview",
+    "href": "reproducibility.html#overview",
+    "title": "Reproducibility",
     "section": "",
-    "text": "Artificial Intelligence (AI) is increasingly used for image classification and other computer vision tasks. Traditionally, these applications rely on cloud infrastructure for computational processing. However, Edge AI enables AI models to run closer to where data is generated, potentially reducing latency and dependence on network connectivity.\nThis research examines the relationship between cloud computing and edge computing in AI-based image classification, with particular attention to real-time applications.\nThe project includes a bibliometric analysis of scientific publications retrieved from Scopus. Two datasets are considered: a broad dataset covering the wider research area and a focused dataset targeting publications more directly related to image classification and computer vision."
+    "text": "The research workflow separates source data, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The raw Scopus exports are retained as source inputs. OpenRefine-curated CSV files are the inputs to the R pipeline."
   },
   {
-    "objectID": "index.html#research-objectives",
-    "href": "index.html#research-objectives",
-    "title": "Comparative Analysis of Cloud and Edge AI",
-    "section": "2 Research objectives",
-    "text": "2 Research objectives\nThe main objectives are:\n\nAnalyze the scientific production and publication trends in Cloud and Edge AI.\nIdentify the most productive authors, countries, and scientific sources.\nExamine the most frequently occurring author keywords and research topics.\nIdentify influential publications based on citation metrics.\nCompare the broad and focused datasets to understand how research trends differ.\nEstablish a foundation for a comparative investigation of cloud-based and edge-based AI for real-time image classification."
+    "objectID": "reproducibility.html#project-structure",
+    "href": "reproducibility.html#project-structure",
+    "title": "Reproducibility",
+    "section": "2 Project structure",
+    "text": "2 Project structure\ncloud-edge-ai-research/\n├── data/\n│   ├── scopus_broad.csv\n│   ├── scopus_focused.csv\n│   └── processed/\n│       ├── scopus_broad_cleaned.csv\n│       ├── scopus_focused_cleaned.csv\n│       └── bibliometrix/\n├── scripts/\n│   ├── 01_import_data.R\n│   ├── 02_data_quality.R\n│   ├── 03_dataset_comparison.R\n│   ├── 04_export_validation.R\n│   ├── 05_bibliometric_analysis.R\n│   ├── 06_export_bibliometric_tables.R\n│   └── 07_generate_figures.R\n├── results/\n├── documentation/\n├── website/\n└── renv.lock"
   },
   {
-    "objectID": "index.html#research-approach",
-    "href": "index.html#research-approach",
-    "title": "Comparative Analysis of Cloud and Edge AI",
-    "section": "3 Research approach",
-    "text": "3 Research approach\nThe research follows a reproducible bibliometric workflow using:\n\nScopus — scientific literature retrieval.\nR — data processing and statistical analysis.\nBibliometrix — bibliometric analysis.\nQuarto — documentation and website generation.\nrenv — R package environment management.\nGit and GitHub — version control and project sharing.\n\nAll analysis scripts and generated results are organized within the project repository."
+    "objectID": "reproducibility.html#data-curation",
+    "href": "reproducibility.html#data-curation",
+    "title": "Reproducibility",
+    "section": "3 Data curation",
+    "text": "3 Data curation\nOpenRefine was used to inspect and normalize author keywords, index keywords, affiliation strings, and whitespace in author fields. The keyword and affiliation fields were temporarily split for value-level inspection and then rejoined with semicolon separators, preserving one publication per row. Scopus author identifiers were retained. The curation procedure and limitations are recorded in documentation/openrefine_cleaning.md."
   },
   {
-    "objectID": "index.html#website-structure",
-    "href": "index.html#website-structure",
-    "title": "Comparative Analysis of Cloud and Edge AI",
-    "section": "4 Website structure",
-    "text": "4 Website structure\nUse the navigation bar to explore the research methodology, bibliometric results, and reproducibility information."
+    "objectID": "reproducibility.html#conversion-and-analysis",
+    "href": "reproducibility.html#conversion-and-analysis",
+    "title": "Reproducibility",
+    "section": "4 Conversion and analysis",
+    "text": "4 Conversion and analysis\nThe first R step is scripts/01_import_data.R. It reads the two OpenRefine CSV exports from data/processed/ and converts them using bibliometrix::convert2df(dbsource = \"scopus\", format = \"csv\"). The converted Bibliometrix data frames are saved as RDS intermediates in data/processed/bibliometrix/.\nScripts 02–04 assess data quality, compare the curated datasets, and export validation tables. Script 05 runs biblioAnalysis() on the converted data. Script 06 exports Bibliometrix summary tables, and Script 07 generates figures.\nRun the scripts from the project root in numerical order:\nsource(\"scripts/01_import_data.R\")\nsource(\"scripts/02_data_quality.R\")\nsource(\"scripts/03_dataset_comparison.R\")\nsource(\"scripts/04_export_validation.R\")\nsource(\"scripts/05_bibliometric_analysis.R\")\nsource(\"scripts/06_export_bibliometric_tables.R\")\nsource(\"scripts/07_generate_figures.R\")"
+  },
+  {
+    "objectID": "reproducibility.html#software-and-dependencies",
+    "href": "reproducibility.html#software-and-dependencies",
+    "title": "Reproducibility",
+    "section": "5 Software and dependencies",
+    "text": "5 Software and dependencies\nThe workflow uses R, Bibliometrix, readr, dplyr, tidyr, ggplot2, here, Quarto, and renv. Restore the project environment with renv::restore()."
+  },
+  {
+    "objectID": "reproducibility.html#data-availability-and-licensing",
+    "href": "reproducibility.html#data-availability-and-licensing",
+    "title": "Reproducibility",
+    "section": "6 Data availability and licensing",
+    "text": "6 Data availability and licensing\nScopus records may be subject to database licensing restrictions. Raw and curated bibliographic CSV files are excluded from version control by default. A reproducer must have authorized access to the data and follow the documented curation procedure."
   }
 ]
