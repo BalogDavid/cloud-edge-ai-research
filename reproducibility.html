@@ -81,7 +81,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-294c318918178e6644cc5b7826cf49fd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -164,10 +164,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview"><span class="header-section-number">1</span> Overview</a></li>
   <li><a href="#project-structure" id="toc-project-structure" class="nav-link" data-scroll-target="#project-structure"><span class="header-section-number">2</span> Project structure</a></li>
-  <li><a href="#data-curation" id="toc-data-curation" class="nav-link" data-scroll-target="#data-curation"><span class="header-section-number">3</span> Data curation</a></li>
-  <li><a href="#conversion-and-analysis" id="toc-conversion-and-analysis" class="nav-link" data-scroll-target="#conversion-and-analysis"><span class="header-section-number">4</span> Conversion and analysis</a></li>
-  <li><a href="#software-and-dependencies" id="toc-software-and-dependencies" class="nav-link" data-scroll-target="#software-and-dependencies"><span class="header-section-number">5</span> Software and dependencies</a></li>
-  <li><a href="#data-availability-and-licensing" id="toc-data-availability-and-licensing" class="nav-link" data-scroll-target="#data-availability-and-licensing"><span class="header-section-number">6</span> Data availability and licensing</a></li>
+  <li><a href="#search-provenance" id="toc-search-provenance" class="nav-link" data-scroll-target="#search-provenance"><span class="header-section-number">3</span> Search provenance</a></li>
+  <li><a href="#data-curation" id="toc-data-curation" class="nav-link" data-scroll-target="#data-curation"><span class="header-section-number">4</span> Data curation</a></li>
+  <li><a href="#conversion-and-analysis" id="toc-conversion-and-analysis" class="nav-link" data-scroll-target="#conversion-and-analysis"><span class="header-section-number">5</span> Conversion and analysis</a></li>
+  <li><a href="#software-environment" id="toc-software-environment" class="nav-link" data-scroll-target="#software-environment"><span class="header-section-number">6</span> Software environment</a></li>
+  <li><a href="#render-the-website" id="toc-render-the-website" class="nav-link" data-scroll-target="#render-the-website"><span class="header-section-number">7</span> Render the website</a></li>
+  <li><a href="#data-availability-and-licensing" id="toc-data-availability-and-licensing" class="nav-link" data-scroll-target="#data-availability-and-licensing"><span class="header-section-number">8</span> Data availability and licensing</a></li>
+  <li><a href="#reproducibility-limitations" id="toc-reproducibility-limitations" class="nav-link" data-scroll-target="#reproducibility-limitations"><span class="header-section-number">9</span> Reproducibility limitations</a></li>
   </ul>
 </nav>
     </div>
@@ -195,7 +198,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="overview" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="overview"><span class="header-section-number">1</span> Overview</h2>
-<p>The research workflow separates source data, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The raw Scopus exports are retained as source inputs. OpenRefine-curated CSV files are the inputs to the R pipeline.</p>
+<p>The workflow separates Scopus source exports, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The curated CSV files under <code>data/processed/</code> are the inputs to the R pipeline.</p>
 </section>
 <section id="project-structure" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="project-structure"><span class="header-section-number">2</span> Project structure</h2>
@@ -207,27 +210,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 │       ├── scopus_broad_cleaned.csv
 │       ├── scopus_focused_cleaned.csv
 │       └── bibliometrix/
-├── scripts/
-│   ├── 01_import_data.R
-│   ├── 02_data_quality.R
-│   ├── 03_dataset_comparison.R
-│   ├── 04_export_validation.R
-│   ├── 05_bibliometric_analysis.R
-│   ├── 06_export_bibliometric_tables.R
-│   └── 07_generate_figures.R
-├── results/
 ├── documentation/
+├── scripts/
+├── results/
+├── tikz/
 ├── website/
 └── renv.lock</code></pre>
 </section>
-<section id="data-curation" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="data-curation"><span class="header-section-number">3</span> Data curation</h2>
-<p>OpenRefine was used to inspect and normalize author keywords, index keywords, affiliation strings, and whitespace in author fields. The keyword and affiliation fields were temporarily split for value-level inspection and then rejoined with semicolon separators, preserving one publication per row. Scopus author identifiers were retained. The curation procedure and limitations are recorded in <code>documentation/openrefine_cleaning.md</code>.</p>
+<section id="search-provenance" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="search-provenance"><span class="header-section-number">3</span> Search provenance</h2>
+<p>The two Scopus searches were executed on <strong>21 October 2026</strong>. Both queries specify publication years 2019–2025, English language, and document types article, conference paper, and book chapter. The exact queries and original versus curated record counts are documented in <a href="../documentation/search_strategy.md"><code>../documentation/search_strategy.md</code></a>.</p>
 </section>
-<section id="conversion-and-analysis" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="conversion-and-analysis"><span class="header-section-number">4</span> Conversion and analysis</h2>
-<p>The first R step is <code>scripts/01_import_data.R</code>. It reads the two OpenRefine CSV exports from <code>data/processed/</code> and converts them using <code>bibliometrix::convert2df(dbsource = "scopus", format = "csv")</code>. The converted Bibliometrix data frames are saved as RDS intermediates in <code>data/processed/bibliometrix/</code>.</p>
-<p>Scripts 02–04 assess data quality, compare the curated datasets, and export validation tables. Script 05 runs <code>biblioAnalysis()</code> on the converted data. Script 06 exports Bibliometrix summary tables, and Script 07 generates figures.</p>
+<section id="data-curation" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="data-curation"><span class="header-section-number">4</span> Data curation</h2>
+<p>OpenRefine was used to inspect and normalize author keywords, index keywords, affiliation strings, and whitespace in author fields. Multi-valued fields were temporarily split for value-level inspection and then rejoined with semicolon separators, preserving one publication per row. Scopus author identifiers were retained. See <a href="../documentation/openrefine_cleaning.md"><code>../documentation/openrefine_cleaning.md</code></a>.</p>
+</section>
+<section id="conversion-and-analysis" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="conversion-and-analysis"><span class="header-section-number">5</span> Conversion and analysis</h2>
 <p>Run the scripts from the project root in numerical order:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/01_import_data.R"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/02_data_quality.R"</span>)</span>
@@ -236,14 +235,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/05_bibliometric_analysis.R"</span>)</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/06_export_bibliometric_tables.R"</span>)</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/07_generate_figures.R"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Script 01 converts the curated CSV files using <code>bibliometrix::convert2df(dbsource = "scopus", format = "csv")</code>. Scripts 02–04 assess data quality and compare the datasets. Script 05 runs Bibliometrix analysis, Script 06 exports summary tables, and Script 07 generates figures.</p>
 </section>
-<section id="software-and-dependencies" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="software-and-dependencies"><span class="header-section-number">5</span> Software and dependencies</h2>
-<p>The workflow uses R, Bibliometrix, readr, dplyr, tidyr, ggplot2, here, Quarto, and renv. Restore the project environment with <code>renv::restore()</code>.</p>
+<section id="software-environment" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="software-environment"><span class="header-section-number">6</span> Software environment</h2>
+<p>The project was developed using R 4.6.2 and Bibliometrix 5.6.0. Restore the package environment from the project root with:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"renv"</span>) <span class="co"># if renv is not already installed</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>renv<span class="sc">::</span><span class="fu">restore</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The lockfile is <code>renv.lock</code>. Operating-system and Quarto version details depend on the machine used to reproduce the project; record them in <code>../documentation/software_environment.md</code> when reproducing the workflow.</p>
 </section>
-<section id="data-availability-and-licensing" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="data-availability-and-licensing"><span class="header-section-number">6</span> Data availability and licensing</h2>
-<p>Scopus records may be subject to database licensing restrictions. Raw and curated bibliographic CSV files are excluded from version control by default. A reproducer must have authorized access to the data and follow the documented curation procedure.</p>
+<section id="render-the-website" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="render-the-website"><span class="header-section-number">7</span> Render the website</h2>
+<p>From the project root:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render website</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> preview website</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="data-availability-and-licensing" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="data-availability-and-licensing"><span class="header-section-number">8</span> Data availability and licensing</h2>
+<p>Scopus records may be subject to database licensing restrictions. Anyone reproducing the analysis must have authorized access to the data and comply with the applicable terms. Before publishing the repository publicly, verify that the raw exports, curated exports, and any record-level derived files may be redistributed. Git ignore rules do not remove files that have already been committed.</p>
+</section>
+<section id="reproducibility-limitations" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="reproducibility-limitations"><span class="header-section-number">9</span> Reproducibility limitations</h2>
+<p>The project documents the resulting OpenRefine curation, but the CSV files alone do not preserve every interactive clustering decision. Comprehensive manual title-and-abstract screening was not performed; no manual exclusion count or PRISMA flow is claimed. These limitations are documented in <code>../documentation/openrefine_cleaning.md</code> and <code>../documentation/screening_and_selection.md</code>.</p>
 
 
 </section>

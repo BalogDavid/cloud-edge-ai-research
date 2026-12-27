@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -46,7 +81,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-294c318918178e6644cc5b7826cf49fd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -133,20 +168,13 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#broad-search-query" id="toc-broad-search-query" class="nav-link" data-scroll-target="#broad-search-query"><span class="header-section-number">3.1</span> Broad search query</a></li>
   <li><a href="#focused-search-query" id="toc-focused-search-query" class="nav-link" data-scroll-target="#focused-search-query"><span class="header-section-number">3.2</span> Focused search query</a></li>
-  <li><a href="#search-execution" id="toc-search-execution" class="nav-link" data-scroll-target="#search-execution"><span class="header-section-number">3.3</span> Search execution</a></li>
-  <li><a href="#search-window-validation" id="toc-search-window-validation" class="nav-link" data-scroll-target="#search-window-validation"><span class="header-section-number">3.4</span> Search-window validation</a></li>
   </ul></li>
-  <li><a href="#dataset-selection" id="toc-dataset-selection" class="nav-link" data-scroll-target="#dataset-selection"><span class="header-section-number">4</span> Dataset selection</a></li>
+  <li><a href="#search-results-and-working-datasets" id="toc-search-results-and-working-datasets" class="nav-link" data-scroll-target="#search-results-and-working-datasets"><span class="header-section-number">4</span> Search results and working datasets</a></li>
   <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link" data-scroll-target="#data-preparation"><span class="header-section-number">5</span> Data preparation</a></li>
-  <li><a href="#data-validation-and-dataset-overlap" id="toc-data-validation-and-dataset-overlap" class="nav-link" data-scroll-target="#data-validation-and-dataset-overlap"><span class="header-section-number">6</span> Data validation and dataset overlap</a>
-  <ul class="collapse">
-  <li><a href="#dataset-integrity" id="toc-dataset-integrity" class="nav-link" data-scroll-target="#dataset-integrity"><span class="header-section-number">6.1</span> Dataset integrity</a></li>
-  <li><a href="#dataset-overlap" id="toc-dataset-overlap" class="nav-link" data-scroll-target="#dataset-overlap"><span class="header-section-number">6.2</span> Dataset overlap</a></li>
-  <li><a href="#metadata-completeness" id="toc-metadata-completeness" class="nav-link" data-scroll-target="#metadata-completeness"><span class="header-section-number">6.3</span> Metadata completeness</a></li>
-  <li><a href="#validation-limitations" id="toc-validation-limitations" class="nav-link" data-scroll-target="#validation-limitations"><span class="header-section-number">6.4</span> Validation limitations</a></li>
-  </ul></li>
-  <li><a href="#bibliometric-analysis" id="toc-bibliometric-analysis" class="nav-link" data-scroll-target="#bibliometric-analysis"><span class="header-section-number">7</span> Bibliometric analysis</a></li>
-  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">8</span> Reproducibility</a></li>
+  <li><a href="#dataset-integrity-and-overlap" id="toc-dataset-integrity-and-overlap" class="nav-link" data-scroll-target="#dataset-integrity-and-overlap"><span class="header-section-number">6</span> Dataset integrity and overlap</a></li>
+  <li><a href="#screening-and-selection-limitations" id="toc-screening-and-selection-limitations" class="nav-link" data-scroll-target="#screening-and-selection-limitations"><span class="header-section-number">7</span> Screening and selection limitations</a></li>
+  <li><a href="#bibliometric-analysis" id="toc-bibliometric-analysis" class="nav-link" data-scroll-target="#bibliometric-analysis"><span class="header-section-number">8</span> Bibliometric analysis</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">9</span> Reproducibility</a></li>
   </ul>
 </nav>
     </div>
@@ -174,135 +202,98 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="research-design" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="research-design"><span class="header-section-number">1</span> Research design</h2>
-<p>This study uses a bibliometric research approach to examine scientific publications related to Cloud AI, Edge AI, and real-time image classification.</p>
-<p>The analysis is based on bibliographic metadata retrieved from the Scopus database. Two datasets were prepared to examine the research area at different levels of specificity.</p>
+<p>This study uses a bibliometric research approach to examine scientific publications related to Edge AI, cloud-edge computing, and image classification. It analyzes bibliographic metadata retrieved from Scopus using two complementary search strategies: a broad search and a more focused search.</p>
+<p>The study is descriptive and bibliometric. It does not experimentally compare inference latency, energy consumption, or classification accuracy between cloud and edge deployments.</p>
 </section>
 <section id="data-source" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="data-source"><span class="header-section-number">2</span> Data source</h2>
-<p>Scopus was selected as the bibliographic data source. The exported records contain metadata such as:</p>
-<ul>
-<li>Authors and publication titles</li>
-<li>Publication year</li>
-<li>Source title</li>
-<li>Abstract and author keywords</li>
-<li>References and citation counts</li>
-<li>Document type and country information</li>
-<li>DOI and Scopus EID identifiers</li>
-</ul>
+<p>Scopus was used as the bibliographic data source. The exported records contain metadata such as authors, publication titles, publication year, source title, abstracts, keywords, references, citation counts, document type, DOI, and Scopus EID.</p>
 </section>
 <section id="search-strategy" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="search-strategy"><span class="header-section-number">3</span> Search strategy</h2>
-<p>The bibliographic search was conducted using the Scopus Advanced Search interface. The <code>TITLE-ABS-KEY</code> field was used to search publication titles, abstracts, and keywords.</p>
-<p>Two complementary search queries were designed. The broad search aimed to capture the wider Edge AI and computer-vision research landscape, while the focused search added cloud-computing and real-time performance requirements.</p>
+<p>The searches were conducted through the Scopus Advanced Search interface using <code>TITLE-ABS-KEY</code>, which searches titles, abstracts, and keywords. Both searches were executed on <strong>21 October 2026</strong>. They share the same publication-year, document-type, and language limits: 2019–2025, articles/conference papers/book chapters, and English.</p>
 <section id="broad-search-query" class="level3" data-number="3.1">
 <h3 data-number="3.1" class="anchored" data-anchor-id="broad-search-query"><span class="header-section-number">3.1</span> Broad search query</h3>
-<p>The broad query combines edge-related concepts with image classification and computer vision.</p>
-<pre class="text"><code>TITLE-ABS-KEY (
-  ("edge AI" OR "edge inference" OR "cloud-edge" OR "edge-cloud")
-  AND ("image classification" OR "image recognition" OR "computer vision")
-)
-AND PUBYEAR &gt; 2018 AND PUBYEAR &lt; 2026
-AND (DOCTYPE(ar) OR DOCTYPE(cp) OR DOCTYPE(ch))
-AND LANGUAGE(english)</code></pre>
-<p><strong>Search boundaries:</strong></p>
-<ul>
-<li>Publication years: 2019–2025.</li>
-<li>Document types: journal articles, conference papers, and book chapters.</li>
-<li>Language: English.</li>
-</ul>
+<p>The broad search combines edge-related concepts with image classification, image recognition, and computer vision.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>TITLE<span class="op">-</span><span class="fu">ABS</span><span class="op">-</span><span class="kw">KEY</span> (</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  ( <span class="ot">"edge AI"</span> <span class="kw">OR</span> <span class="ot">"edge inference"</span> <span class="kw">OR</span> <span class="ot">"cloud-edge"</span> <span class="kw">OR</span> <span class="ot">"edge-cloud"</span> )</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  ( <span class="ot">"image classification"</span> <span class="kw">OR</span> <span class="ot">"image recognition"</span> <span class="kw">OR</span> <span class="ot">"computer vision"</span> )</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> PUBYEAR <span class="op">&gt;</span> <span class="dv">2018</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> PUBYEAR <span class="op">&lt;</span> <span class="dv">2026</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> ( DOCTYPE ( ar ) <span class="kw">OR</span> DOCTYPE ( cp ) <span class="kw">OR</span> DOCTYPE ( ch ) )</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> LANGUAGE ( english )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="focused-search-query" class="level3" data-number="3.2">
 <h3 data-number="3.2" class="anchored" data-anchor-id="focused-search-query"><span class="header-section-number">3.2</span> Focused search query</h3>
-<p>The focused query introduces additional requirements for cloud computing and real-time performance.</p>
-<pre class="text"><code>TITLE-ABS-KEY (
-  ("edge AI" OR "edge inference" OR "edge computing" OR "edge-cloud" OR "cloud-edge")
-  AND ("cloud computing" OR "cloud inference" OR "cloud-based")
-  AND ("image classification" OR "image recognition")
-  AND ("real-time" OR latency OR "inference time" OR "response time")
-)
-AND PUBYEAR &gt; 2020 AND PUBYEAR &lt; 2026
-AND (DOCTYPE(ar) OR DOCTYPE(cp) OR DOCTYPE(ch))
-AND LANGUAGE(english)</code></pre>
-<p><strong>Search boundaries:</strong></p>
-<ul>
-<li>Publication years: 2021–2025.</li>
-<li>Document types: journal articles, conference papers, and book chapters.</li>
-<li>Language: English.</li>
-</ul>
-</section>
-<section id="search-execution" class="level3" data-number="3.3">
-<h3 data-number="3.3" class="anchored" data-anchor-id="search-execution"><span class="header-section-number">3.3</span> Search execution</h3>
-<p>Both queries were executed in Scopus on <strong>13 October 2026</strong>. The broad search was performed first, followed by the focused search.</p>
-<p>The original methodology documentation reported 762 broad records and 46 focused records. The working CSV files currently used in this project contain 760 and 45 records, respectively. These differences are retained as a data-provenance issue requiring verification.</p>
-</section>
-<section id="search-window-validation" class="level3" data-number="3.4">
-<h3 data-number="3.4" class="anchored" data-anchor-id="search-window-validation"><span class="header-section-number">3.4</span> Search-window validation</h3>
-<p>The focused query specifies a publication period of 2021–2025. However, the current focused CSV contains 9 records dated 2019–2020.</p>
-<p>These records fall outside the specified publication-year filter. They are retained in the current analysis for transparency, but this discrepancy must be investigated before the dataset is treated as final.</p>
+<p>The focused search adds cloud-computing and real-time-performance concepts to the edge-related and image-classification concepts.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>TITLE<span class="op">-</span><span class="fu">ABS</span><span class="op">-</span><span class="kw">KEY</span> (</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  ( <span class="ot">"edge AI"</span> <span class="kw">OR</span> <span class="ot">"edge inference"</span> <span class="kw">OR</span> <span class="ot">"edge computing"</span> <span class="kw">OR</span> <span class="ot">"edge-cloud"</span> <span class="kw">OR</span> <span class="ot">"cloud-edge"</span> )</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  ( <span class="ot">"cloud computing"</span> <span class="kw">OR</span> <span class="ot">"cloud inference"</span> <span class="kw">OR</span> <span class="ot">"cloud-based"</span> )</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  ( <span class="ot">"image classification"</span> <span class="kw">OR</span> <span class="ot">"image recognition"</span> )</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  ( <span class="ot">"real-time"</span> <span class="kw">OR</span> latency <span class="kw">OR</span> <span class="ot">"inference time"</span> <span class="kw">OR</span> <span class="ot">"response time"</span> )</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> PUBYEAR <span class="op">&gt;</span> <span class="dv">2018</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> PUBYEAR <span class="op">&lt;</span> <span class="dv">2026</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> ( DOCTYPE ( ar ) <span class="kw">OR</span> DOCTYPE ( cp ) <span class="kw">OR</span> DOCTYPE ( ch ) )</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> LANGUAGE ( english )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The exact query text and limits are also documented in <a href="../documentation/search_strategy.md"><code>../documentation/search_strategy.md</code></a>.</p>
 </section>
 </section>
-<section id="dataset-selection" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="dataset-selection"><span class="header-section-number">4</span> Dataset selection</h2>
-<p>Two datasets were used:</p>
+<section id="search-results-and-working-datasets" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="search-results-and-working-datasets"><span class="header-section-number">4</span> Search results and working datasets</h2>
+<p>The original search documentation recorded 762 broad results and 46 focused results. The curated CSV files used in the current analysis contain 760 broad records and 45 focused records.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 30%">
-<col style="width: 40%">
-<col style="width: 30%">
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Dataset</th>
-<th style="text-align: right;">Number of records</th>
-<th>Purpose</th>
+<th style="text-align: right;">Original search-result count recorded</th>
+<th style="text-align: right;">Curated records analyzed</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Broad</td>
+<td style="text-align: right;">762</td>
 <td style="text-align: right;">760</td>
-<td>Covers the wider Cloud AI and Edge AI research area</td>
 </tr>
 <tr class="even">
 <td>Focused</td>
+<td style="text-align: right;">46</td>
 <td style="text-align: right;">45</td>
-<td>Concentrates on image classification and computer vision</td>
 </tr>
 </tbody>
 </table>
-<p>The broad dataset provides an overview of the research landscape, while the focused dataset enables a more specific examination of publications related to the research topic.</p>
+<p>The available project records do not fully reconcile the difference between original result counts and curated dataset counts. The two counts are therefore reported separately rather than assuming a specific reason for the difference.</p>
 </section>
 <section id="data-preparation" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="data-preparation"><span class="header-section-number">5</span> Data preparation</h2>
-<p>The datasets were imported into R using the <code>readr</code> package and processed using the <code>bibliometrix</code> package.</p>
-<p>The preparation and validation process included:</p>
-<ol type="1">
-<li>Importing the Scopus CSV exports.</li>
-<li>Checking the dimensions of each dataset.</li>
-<li>Identifying missing metadata values.</li>
-<li>Checking for missing and duplicated Scopus EIDs.</li>
-<li>Comparing publication years and document types.</li>
-<li>Identifying records shared between the two datasets.</li>
-<li>Converting the records into the format required by Bibliometrix.</li>
-</ol>
+<p>OpenRefine was used to inspect and normalize selected metadata fields before analysis. The work included keyword normalization, inspection and clustering of affiliation strings, and whitespace normalization in author fields. Author identifiers were retained unchanged. The cleaning process and its limitations are described in <a href="../documentation/openrefine_cleaning.md"><code>../documentation/openrefine_cleaning.md</code></a>.</p>
+<p>The curated CSV files were imported into R and converted to Bibliometrix format using <code>bibliometrix::convert2df()</code>. The pipeline then checked dataset dimensions, missing identifiers, duplicate EIDs, publication years, document types, and overlap between datasets.</p>
 </section>
-<section id="data-validation-and-dataset-overlap" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="data-validation-and-dataset-overlap"><span class="header-section-number">6</span> Data validation and dataset overlap</h2>
-<p>Several validation checks were performed to assess the quality and consistency of the imported datasets.</p>
-<section id="dataset-integrity" class="level3" data-number="6.1">
-<h3 data-number="6.1" class="anchored" data-anchor-id="dataset-integrity"><span class="header-section-number">6.1</span> Dataset integrity</h3>
-<p>The following checks were performed:</p>
+<section id="dataset-integrity-and-overlap" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="dataset-integrity-and-overlap"><span class="header-section-number">6</span> Dataset integrity and overlap</h2>
+<p>The validation of the current curated datasets reported:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Validation check</th>
-<th style="text-align: right;">Broad dataset</th>
-<th style="text-align: right;">Focused dataset</th>
+<th style="text-align: right;">Broad</th>
+<th style="text-align: right;">Focused</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Total records</td>
+<td>Records</td>
 <td style="text-align: right;">760</td>
 <td style="text-align: right;">45</td>
 </tr>
@@ -317,48 +308,26 @@ AND LANGUAGE(english)</code></pre>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
-<td>Duplicate normalized titles</td>
+<td>Repeated normalized titles flagged for inspection</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 </tr>
 </tbody>
 </table>
-<p>Both datasets contain unique Scopus EIDs, with no missing identifiers. However, each dataset contains one potential repeated publication title identified through title normalization. These records should be inspected before any duplicate removal is considered.</p>
+<p>A repeated normalized title is a review flag, not proof of a duplicate record. Records were not automatically removed on title alone.</p>
+<p>The datasets share 15 Scopus EIDs. The searches are complementary but not identical query expressions; consequently, the focused dataset should not be described as a strict subset of the broad dataset.</p>
 </section>
-<section id="dataset-overlap" class="level3" data-number="6.2">
-<h3 data-number="6.2" class="anchored" data-anchor-id="dataset-overlap"><span class="header-section-number">6.2</span> Dataset overlap</h3>
-<p>A comparison of Scopus EIDs identified 15 records shared between the broad and focused datasets.</p>
-<p>This overlap is expected because the focused search targets a narrower research area that is partly covered by the broad search.</p>
-<p>The two datasets are therefore analyzed separately rather than merged, preserving the distinction between the broader research landscape and the more specific research topic.</p>
+<section id="screening-and-selection-limitations" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="screening-and-selection-limitations"><span class="header-section-number">7</span> Screening and selection limitations</h2>
+<p>Comprehensive manual title-and-abstract screening was not performed. Accordingly, the project does not report a manual exclusion count or present a PRISMA flow diagram. The records are analyzed as the retrieved and curated search datasets. This limits claims about the completeness and topical relevance of every individual record and is acknowledged as a methodological limitation.</p>
 </section>
-<section id="metadata-completeness" class="level3" data-number="6.3">
-<h3 data-number="6.3" class="anchored" data-anchor-id="metadata-completeness"><span class="header-section-number">6.3</span> Metadata completeness</h3>
-<p>Missing metadata values were also examined.</p>
-<p>The broad dataset contains 5,895 missing field values, while the focused dataset contains 327. These totals include optional bibliographic fields and should not be interpreted as missing publications.</p>
-<p>Core bibliographic fields, including publication title, authors, publication year, document type, language, and Scopus EID, are populated in both datasets.</p>
+<section id="bibliometric-analysis" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="bibliometric-analysis"><span class="header-section-number">8</span> Bibliometric analysis</h2>
+<p>The analysis examines annual scientific production, productive authors, relevant sources, cited documents, corresponding-author countries, and author-keyword frequencies. The broad and focused datasets are analyzed separately to preserve their different search scopes.</p>
 </section>
-<section id="validation-limitations" class="level3" data-number="6.4">
-<h3 data-number="6.4" class="anchored" data-anchor-id="validation-limitations"><span class="header-section-number">6.4</span> Validation limitations</h3>
-<p>The focused dataset contains 9 publications from 2019–2020, despite the original search query specifying a publication window of 2021–2025.</p>
-<p>This discrepancy, together with the differences between the original search-result counts and the current CSV record counts, remains a limitation requiring further verification.</p>
-</section>
-</section>
-<section id="bibliometric-analysis" class="level2" data-number="7">
-<h2 data-number="7" class="anchored" data-anchor-id="bibliometric-analysis"><span class="header-section-number">7</span> Bibliometric analysis</h2>
-<p>The analysis examines the following indicators:</p>
-<ul>
-<li>Annual scientific production</li>
-<li>Most productive authors</li>
-<li>Most relevant scientific sources</li>
-<li>Most cited documents</li>
-<li>Corresponding-author countries</li>
-<li>Most frequent author keywords</li>
-</ul>
-<p>The analysis was conducted separately for the broad and focused datasets to allow comparison between the wider research landscape and the more specific research topic.</p>
-</section>
-<section id="reproducibility" class="level2" data-number="8">
-<h2 data-number="8" class="anchored" data-anchor-id="reproducibility"><span class="header-section-number">8</span> Reproducibility</h2>
-<p>All data processing and analysis operations are implemented in R scripts stored in the project’s <code>scripts/</code> directory. Generated tables and visualizations are stored in the <code>results/</code> directory.</p>
+<section id="reproducibility" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="reproducibility"><span class="header-section-number">9</span> Reproducibility</h2>
+<p>The analysis is implemented in the seven R scripts under <code>scripts/</code>. The package environment is recorded in <code>renv.lock</code>. The Quarto website and workflow documentation describe how to reproduce the data conversion, validation, analysis, tables, and figures.</p>
 
 
 </section>
