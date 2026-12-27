@@ -1,0 +1,207 @@
+
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    node distance=0.65cm and 0.8cm,
+    process/.style={
+        rectangle,
+        rounded corners=3pt,
+        draw=blue!65!black,
+        fill=blue!8,
+        line width=0.8pt,
+        minimum width=4.2cm,
+        minimum height=0.85cm,
+        text width=4cm,
+        align=center,
+        inner sep=4pt
+    },
+    analysis/.style={
+        rectangle,
+        rounded corners=3pt,
+        draw=orange!75!black,
+        fill=orange!10,
+        line width=0.8pt,
+        minimum width=4.2cm,
+        minimum height=0.85cm,
+        text width=4cm,
+        align=center,
+        inner sep=4pt
+    },
+    output/.style={
+        rectangle,
+        rounded corners=3pt,
+        draw=green!55!black,
+        fill=green!10,
+        line width=0.8pt,
+        minimum width=4.2cm,
+        minimum height=0.85cm,
+        text width=4cm,
+        align=center,
+        inner sep=4pt
+    },
+    frame/.style={
+        rectangle,
+        rounded corners=5pt,
+        dashed,
+        line width=0.9pt,
+        inner sep=0.25cm,
+        inner ysep=0.85cm
+    },
+    flow/.style={
+        ->,
+        line width=0.85pt,
+        draw=gray!75
+    }
+]
+
+% 1. INPUT DATA
+
+\node[process] (input) {
+    \textbf{Validated Bibliometrix Data}\\
+    Broad and focused converted datasets
+};
+
+% 2. R WORKFLOW
+
+\node[analysis, below=of input] (import) {
+    \textbf{Script 01 -- Data Import}\\
+    Load curated CSV files and convert using convert2df()
+};
+
+\node[analysis, below=of import] (quality) {
+    \textbf{Script 02 -- Data Quality}\\
+    Record integrity, missing values and duplicate checks
+};
+
+\node[analysis, below=of quality] (comparison) {
+    \textbf{Script 03 -- Dataset Comparison}\\
+    Compare years, document types and dataset overlap
+};
+
+\node[analysis, below=of comparison] (validation) {
+    \textbf{Script 04 -- Export Validation}\\
+    Validate and export quality-control results
+};
+
+\node[analysis, below=of validation] (bibliometric) {
+    \textbf{Script 05 -- Bibliometric Analysis}\\
+    Generate bibliometric summaries and indicators
+};
+
+\node[analysis, below=of bibliometric] (tables) {
+    \textbf{Script 06 -- Export Tables}\\
+    Save publication, author, source, keyword and citation tables
+};
+
+\node[analysis, below=of tables] (figures) {
+    \textbf{Script 07 -- Generate Figures}\\
+    Generate initial analytical visualizations
+};
+
+% 3. PGFPLOTS
+
+\node[output, below=1.1cm of figures] (pgfdata) {
+    \textbf{External Data for PGFPlots}\\
+    Exported CSV and TSV tables
+};
+
+\node[output, below=of pgfdata] (pgfplots) {
+    \textbf{TikZ / PGFPlots}\\
+    Recreate selected bibliometric charts using LaTeX
+};
+
+% 4. FINAL OUTPUT
+
+\node[output, below=1.1cm of pgfplots] (interpretation) {
+    \textbf{Comparative Interpretation}\\
+    Analyze differences between broad and focused datasets
+};
+
+\node[output, below=of interpretation] (results) {
+    \textbf{Research Results}\\
+    Figures, tables, findings and limitations
+};
+
+% CONNECTIONS
+
+\draw[flow] (input) -- (import);
+\draw[flow] (import) -- (quality);
+\draw[flow] (quality) -- (comparison);
+\draw[flow] (comparison) -- (validation);
+\draw[flow] (validation) -- (bibliometric);
+\draw[flow] (bibliometric) -- (tables);
+\draw[flow] (tables) -- (figures);
+\draw[flow] (figures) -- (pgfdata);
+\draw[flow] (pgfdata) -- (pgfplots);
+\draw[flow] (pgfplots) -- (interpretation);
+\draw[flow] (interpretation) -- (results);
+
+% GROUP FRAMES
+
+\begin{scope}[on background layer]
+
+\node[
+    frame,
+    draw=blue!65!black,
+    fill=blue!3,
+    fit=(input)
+] (inputFrame) {};
+
+\node[
+    frame,
+    draw=orange!75!black,
+    fill=orange!3,
+    fit=(import)(quality)(comparison)(validation)(bibliometric)(tables)(figures)
+] (analysisFrame) {};
+
+\node[
+    frame,
+    draw=green!55!black,
+    fill=green!3,
+    fit=(pgfdata)(pgfplots)
+] (visualizationFrame) {};
+
+\node[
+    frame,
+    draw=violet!70!black,
+    fill=violet!3,
+    fit=(interpretation)(results)
+] (outputFrame) {};
+
+\end{scope}
+
+% HEADINGS INSIDE FRAMES
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=blue!70!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]inputFrame.north) {1. INPUT DATA};
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=orange!75!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]analysisFrame.north) {2. REPRODUCIBLE R ANALYSIS};
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=green!45!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]visualizationFrame.north) {3. TIKZ / PGFPLOTS VISUALIZATION};
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=violet!75!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]outputFrame.north) {4. RESEARCH OUTPUT};
+
+\end{tikzpicture}

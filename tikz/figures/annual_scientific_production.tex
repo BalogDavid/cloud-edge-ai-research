@@ -1,0 +1,65 @@
+
+\begin{tikzpicture}
+
+\begin{axis}[
+    research chart,
+    title={Annual Scientific Production},
+    symbolic x coords={2019,2020,2021,2022,2023,2024,2025},
+    xtick=data,
+    xticklabel style={font=\small},
+    ymin=0,
+    ymax=440,
+    enlarge y limits=false,
+    legend entries={Broad dataset,Focused dataset},
+    legend style={
+        at={(0.5,-0.18)},
+        anchor=north,
+        legend columns=2,
+        draw=none,
+        font=\small
+    },
+]
+
+% Broad dataset
+\addplot[
+    fill=BroadColor,
+    draw=BroadColor,
+    nodes near coords,
+    nodes near coords style={
+        font=\scriptsize,
+        color=black,
+        anchor=south,
+        yshift=2pt
+    },
+    point meta=y
+]
+table[
+    x=Year,
+    y=Articles,
+    col sep=comma
+]
+{../results/tables/broad_annualproduction.csv};
+
+% Focused dataset
+\addplot[
+    fill=FocusedColor,
+    draw=FocusedColor,
+    nodes near coords,
+    nodes near coords style={
+        font=\scriptsize,
+        color=black,
+        anchor=south,
+        yshift=2pt
+    },
+    point meta=y
+]
+table[
+    x=Year,
+    y=Articles,
+    col sep=comma
+]
+{../results/tables/focused_annualproduction.csv};
+
+\end{axis}
+
+\end{tikzpicture}

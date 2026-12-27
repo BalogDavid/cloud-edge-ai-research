@@ -1,0 +1,195 @@
+
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    node distance=0.65cm and 0.8cm,
+    process/.style={
+        rectangle,
+        rounded corners=3pt,
+        draw=blue!65!black,
+        fill=blue!8,
+        line width=0.8pt,
+        minimum width=3.5cm,
+        minimum height=0.85cm,
+        text width=3.3cm,
+        align=center,
+        inner sep=4pt
+    },
+    data/.style={
+        rectangle,
+        rounded corners=3pt,
+        draw=orange!75!black,
+        fill=orange!12,
+        line width=0.8pt,
+        minimum width=3.1cm,
+        minimum height=0.85cm,
+        text width=2.9cm,
+        align=center,
+        inner sep=4pt
+    },
+    output/.style={
+        rectangle,
+        rounded corners=3pt,
+        draw=green!55!black,
+        fill=green!10,
+        line width=0.8pt,
+        minimum width=3.5cm,
+        minimum height=0.85cm,
+        text width=3.3cm,
+        align=center,
+        inner sep=4pt
+    },
+    frame/.style={
+        rectangle,
+        rounded corners=5pt,
+        dashed,
+        line width=0.9pt,
+        inner sep=0.25cm,
+        inner ysep=0.85cm
+    },
+    flow/.style={
+        ->,
+        line width=0.85pt,
+        draw=gray!75
+    }
+]
+
+% 1. SCOPUS DATA COLLECTION
+
+\node[process] (scopus) {
+    \textbf{Scopus Database}\\
+    Bibliographic search and retrieval
+};
+
+\node[data, below=of scopus] (broad) {
+    \textbf{Broad Dataset}\\
+    760 bibliographic records
+};
+
+\node[data, right=of broad] (focused) {
+    \textbf{Focused Dataset}\\
+    45 bibliographic records
+};
+
+\draw[flow] (scopus) -- (broad);
+\draw[flow] (scopus) -- (focused);
+
+% 2. OPENREFINE PREPROCESSING
+
+\node[process, below=1.1cm of broad, xshift=1.95cm] (import) {
+    \textbf{OpenRefine Import}\\
+    Import original Scopus CSV exports
+};
+
+\draw[flow] (broad.south) |- (import.west);
+\draw[flow] (focused.south) |- (import.east);
+
+\node[process, below=of import] (keywords) {
+    \textbf{Keyword Cleaning}\\
+    Normalize Author Keywords and Index Keywords
+};
+
+\node[process, below=of keywords] (authors) {
+    \textbf{Author Cleaning}\\
+    Standardize whitespace in author fields
+};
+
+\node[process, below=of authors] (affiliations) {
+    \textbf{Affiliation Cleaning}\\
+    Split, cluster and normalize affiliation values
+};
+
+\draw[flow] (import) -- (keywords);
+\draw[flow] (keywords) -- (authors);
+\draw[flow] (authors) -- (affiliations);
+
+% 3. CURATED DATA EXPORT
+
+\node[output, below=of affiliations] (export) {
+    \textbf{OpenRefine CSV Export}\\
+    Save cleaned broad and focused datasets
+};
+
+\node[output, below=of export] (rimport) {
+    \textbf{R Data Import}\\
+    Read curated CSV files into the R workflow
+};
+
+\draw[flow] (affiliations) -- (export);
+\draw[flow] (export) -- (rimport);
+
+% 4. BIBLIOMETRIX CONVERSION AND VALIDATION
+
+\node[output, below=of rimport] (conversion) {
+    \textbf{Bibliometrix Conversion}\\
+    Convert refined records using convert2df()
+};
+
+\node[output, below=of conversion] (validation) {
+    \textbf{Data Quality Validation}\\
+    Check record counts, EIDs, missing values and duplicates
+};
+
+\node[output, below=of validation] (ready) {
+    \textbf{Validated Bibliometric Data}\\
+    Prepared for reproducible bibliometric analysis
+};
+
+\draw[flow] (rimport) -- (conversion);
+\draw[flow] (conversion) -- (validation);
+\draw[flow] (validation) -- (ready);
+
+% GROUP FRAMES
+
+\begin{scope}[on background layer]
+
+\node[
+    frame,
+    draw=blue!65!black,
+    fill=blue!3,
+    fit=(scopus)(broad)(focused)
+] (collectionFrame) {};
+
+\node[
+    frame,
+    draw=orange!75!black,
+    fill=orange!3,
+    fit=(import)(keywords)(authors)(affiliations)
+] (cleaningFrame) {};
+
+\node[
+    frame,
+    draw=green!55!black,
+    fill=green!3,
+    fit=(export)(rimport)(conversion)(validation)(ready)
+] (validationFrame) {};
+
+\end{scope}
+
+% HEADINGS INSIDE FRAMES
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=blue!70!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]collectionFrame.north) {1. SCOPUS DATA COLLECTION};
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=orange!75!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]cleaningFrame.north) {2. OPENREFINE DATA CLEANING};
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=green!45!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]validationFrame.north) {3. EXPORT AND VALIDATION};
+
+\end{tikzpicture}

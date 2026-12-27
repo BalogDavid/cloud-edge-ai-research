@@ -1,0 +1,167 @@
+
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    node distance=0.8cm and 1.1cm,
+    process/.style args={#1}{
+        rectangle,
+        rounded corners=3pt,
+        draw=#1!75!black,
+        fill=#1!12,
+        line width=0.9pt,
+        minimum width=3.1cm,
+        minimum height=1.05cm,
+        text width=2.9cm,
+        align=center,
+        inner sep=5pt
+    },
+    stage/.style args={#1}{
+        rectangle,
+        rounded corners=5pt,
+        draw=#1!70!black,
+        fill=#1!5,
+        dashed,
+        line width=1pt,
+        inner sep=0.35cm,
+        inner ysep=0.85cm
+    },
+    flow/.style={
+        ->,
+        line width=0.9pt,
+        draw=gray!75
+    }
+]
+
+% STAGE 1: DATA COLLECTION
+
+\node[process=blue] (scopus) {
+    \textbf{Scopus Database}\\
+    Broad and focused search queries
+};
+
+\node[process=blue, below=of scopus] (export) {
+    \textbf{Data Export}\\
+    CSV files containing bibliographic records
+};
+
+% STAGE 2: DATA PREPARATION
+
+\node[process=orange, below=1.1cm of export] (openrefine) {
+    \textbf{OpenRefine}\\
+    Keyword, author and affiliation cleaning
+};
+
+\node[process=orange, below=of openrefine] (cleaned) {
+    \textbf{Curated Datasets}\\
+    Cleaned broad and focused CSV files
+};
+
+% STAGE 3: REPRODUCIBLE ANALYSIS
+
+\node[process=green!65!black, below=1.1cm of cleaned] (conversion) {
+    \textbf{Bibliometrix Conversion}\\
+    Convert refined CSV data into Bibliometrix format
+};
+
+\node[process=green!65!black, below=of conversion] (quality) {
+    \textbf{Data Quality and Validation}\\
+    Integrity, missing values and duplicate checks
+};
+
+\node[process=green!65!black, below=of quality] (analysis) {
+    \textbf{Bibliometric Analysis in R}\\
+    Scientific production, authors, sources, keywords and citations
+};
+
+% STAGE 4: VISUALIZATION
+
+\node[process=violet, below=1.1cm of analysis] (tables) {
+    \textbf{Export Analysis Results}\\
+    CSV tables and numerical indicators
+};
+
+\node[process=violet, below=of tables] (pgfplots) {
+    \textbf{TikZ / PGFPlots}\\
+    Reproducible publication-ready figures
+};
+
+% STAGE 5: INTERPRETATION
+
+\node[process=red!75!black, below=1.1cm of pgfplots] (interpretation) {
+    \textbf{Comparative Interpretation}\\
+    Compare broad and focused research results
+};
+
+\node[process=red!75!black, below=of interpretation] (conclusion) {
+    \textbf{Conclusions and Limitations}\\
+    Research findings and methodological caveats
+};
+
+% CONNECTIONS
+
+\draw[flow] (scopus) -- (export);
+\draw[flow] (export) -- (openrefine);
+\draw[flow] (openrefine) -- (cleaned);
+\draw[flow] (cleaned) -- (conversion);
+\draw[flow] (conversion) -- (quality);
+\draw[flow] (quality) -- (analysis);
+\draw[flow] (analysis) -- (tables);
+\draw[flow] (tables) -- (pgfplots);
+\draw[flow] (pgfplots) -- (interpretation);
+\draw[flow] (interpretation) -- (conclusion);
+
+% COLORED GROUP FRAMES
+
+\begin{scope}[on background layer]
+
+\node[stage=blue, fit=(scopus)(export)] (collectionFrame) {};
+\node[stage=orange, fit=(openrefine)(cleaned)] (preparationFrame) {};
+\node[stage=green!65!black, fit=(conversion)(quality)(analysis)] (analysisFrame) {};
+\node[stage=violet, fit=(tables)(pgfplots)] (visualizationFrame) {};
+\node[stage=red!75!black, fit=(interpretation)(conclusion)] (finalFrame) {};
+
+\end{scope}
+
+% HEADINGS INSIDE FRAMES
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=blue!70!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]collectionFrame.north) {1. DATA COLLECTION};
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=orange!75!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]preparationFrame.north) {2. DATA PREPARATION};
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=green!45!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]analysisFrame.north) {3. REPRODUCIBLE ANALYSIS};
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=violet!75!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]visualizationFrame.north) {4. VISUALIZATION};
+
+\node[
+    anchor=north,
+    font=\bfseries\small,
+    text=red!65!black,
+    fill=white,
+    inner sep=2pt
+] at ([yshift=-2pt]finalFrame.north) {5. INTERPRETATION};
+
+\end{tikzpicture}

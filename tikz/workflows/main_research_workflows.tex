@@ -1,0 +1,48 @@
+
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[margin=1cm]{geometry}
+\usepackage{tikz}
+\usepackage{graphicx}
+
+\usetikzlibrary{
+    positioning,
+    fit,
+    backgrounds,
+    arrows.meta,
+    shapes.geometric
+}
+
+\pagestyle{empty}
+
+\begin{document}
+
+% FIGURE 1: OVERALL RESEARCH WORKFLOW
+
+\begin{center}
+    \resizebox{!}{0.94\textheight}{%
+        \input{overall_workflow.tex}
+    }
+\end{center}
+
+\clearpage
+
+% FIGURE 2: DATA PREPARATION WORKFLOW
+
+\begin{center}
+    \resizebox{!}{0.94\textheight}{%
+        \input{data_preparation.tex}
+    }
+\end{center}
+
+\clearpage
+
+% FIGURE 3: BIBLIOMETRIC ANALYSIS WORKFLOW
+
+\begin{center}
+    \resizebox{!}{0.94\textheight}{%
+        \input{analysis_workflow.tex}
+    }
+\end{center}
+
+\end{document}

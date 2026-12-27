@@ -1,0 +1,50 @@
+
+% Reusable PGFPlots configuration
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+
+% Use the built-in Computer Modern Sans font
+\renewcommand{\familydefault}{\sfdefault}
+
+\pgfplotsset{compat=1.18}
+
+% Research chart colors
+\definecolor{BroadColor}{HTML}{3478C8}
+\definecolor{FocusedColor}{HTML}{E69A45}
+\definecolor{GridColor}{HTML}{E5E7EB}
+
+\pgfplotsset{
+    research chart/.style={
+        width=16cm,
+        height=9cm,
+        ybar,
+        bar width=9pt,
+        enlarge x limits=0.15,
+        ylabel={Number of publications},
+        xlabel={Publication year},
+        ymin=0,
+        grid=major,
+        major grid style={
+            draw=GridColor,
+            line width=0.4pt
+        },
+        axis line style={draw=gray!50},
+        tick style={draw=gray!50},
+        legend style={
+            at={(0.5,-0.18)},
+            anchor=north,
+            legend columns=2,
+            draw=none,
+            font=\small
+        },
+        title style={
+            font=\large\bfseries,
+            yshift=3pt
+        },
+        label style={font=\small},
+        tick label style={font=\small},
+        scaled y ticks=false
+    }
+}

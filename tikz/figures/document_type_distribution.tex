@@ -1,0 +1,82 @@
+
+% Document Type Distribution: Broad vs Focused
+
+\pgfplotstableread[
+    col sep=comma
+]{../results/tables/pgf_document_types.csv}\documentTable
+
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=15cm,
+    height=9cm,
+    title={Document Type Distribution},
+    ylabel={Number of publications},
+    xlabel={Document type},
+    symbolic x coords={
+        Article,
+        {Book chapter},
+        {Conference paper}
+    },
+    xtick=data,
+    xticklabel style={
+        font=\small,
+        rotate=0,
+        align=center
+    },
+    ymin=0,
+    ymax=600,
+    bar width=13pt,
+    enlarge x limits=0.2,
+    ymajorgrids=true,
+    xmajorgrids=false,
+    major grid style={draw=GridColor, line width=0.4pt},
+    axis x line*=bottom,
+    axis y line*=left,
+    legend style={
+        at={(0.5,-0.22)},
+        anchor=north,
+        legend columns=2,
+        draw=none,
+        font=\small
+    },
+    title style={font=\large\bfseries},
+    label style={font=\small},
+    tick label style={font=\small},
+    nodes near coords,
+    nodes near coords style={
+        font=\scriptsize,
+        color=black,
+        anchor=south,
+        yshift=2pt
+    },
+    point meta=y,
+    scaled y ticks=false
+]
+
+% Broad dataset
+\addplot[
+    fill=BroadColor,
+    draw=BroadColor,
+    nodes near coords
+]
+table[
+    x=Type,
+    y=Broad
+]{\documentTable};
+
+% Focused dataset
+\addplot[
+    fill=FocusedColor,
+    draw=FocusedColor,
+    nodes near coords
+]
+table[
+    x=Type,
+    y=Focused
+]{\documentTable};
+
+\legend{Broad dataset,Focused dataset}
+
+\end{axis}
+\end{tikzpicture}

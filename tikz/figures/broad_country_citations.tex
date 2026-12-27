@@ -1,0 +1,56 @@
+
+% Top Countries by Total Citations
+
+\pgfplotstableread[
+    col sep=comma
+]{../results/tables/pgf_country_citations.csv}\citationTable
+
+\begin{tikzpicture}
+\begin{axis}[
+    xbar,
+    width=9.5cm,
+    height=13cm,
+    title={Top Countries by Total Citations},
+    xlabel={Total citations},
+    xmin=0,
+    xmax=3000,
+    bar width=9pt,
+    enlarge y limits=0.08,
+    ytick=data,
+    yticklabels from table={\citationTable}{Country},
+    yticklabel style={
+        text width=3.5cm,
+        align=right,
+        font=\small
+    },
+    xticklabel style={font=\small},
+    xlabel style={font=\small},
+    title style={font=\large\bfseries},
+    xmajorgrids=true,
+    ymajorgrids=false,
+    major grid style={draw=GridColor, line width=0.4pt},
+    axis x line*=bottom,
+    axis y line*=none,
+    tick style={draw=gray!50},
+    nodes near coords,
+    nodes near coords style={
+        font=\small,
+        color=black,
+        anchor=west,
+        xshift=3pt
+    },
+    point meta=x,
+    clip=false
+]
+
+\addplot[
+    fill=BroadColor,
+    draw=BroadColor
+]
+table[
+    x=Citations,
+    y expr=\coordindex
+]{\citationTable};
+
+\end{axis}
+\end{tikzpicture}
