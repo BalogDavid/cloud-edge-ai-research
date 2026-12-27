@@ -4,7 +4,7 @@ title: "Reproducibility"
 
 ## Overview
 
-The research workflow separates source data, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The raw Scopus exports are retained as source inputs. OpenRefine-curated CSV files are the inputs to the R pipeline.
+The workflow separates Scopus source exports, OpenRefine curation, Bibliometrix conversion, analysis, and visualization. The curated CSV files under `data/processed/` are the inputs to the R pipeline.
 
 ## Project structure
 
@@ -17,29 +17,23 @@ cloud-edge-ai-research/
 │       ├── scopus_broad_cleaned.csv
 │       ├── scopus_focused_cleaned.csv
 │       └── bibliometrix/
-├── scripts/
-│   ├── 01_import_data.R
-│   ├── 02_data_quality.R
-│   ├── 03_dataset_comparison.R
-│   ├── 04_export_validation.R
-│   ├── 05_bibliometric_analysis.R
-│   ├── 06_export_bibliometric_tables.R
-│   └── 07_generate_figures.R
-├── results/
 ├── documentation/
+├── scripts/
+├── results/
+├── tikz/
 ├── website/
 └── renv.lock
 ```
 
+## Search provenance
+
+The two Scopus searches were executed on **21 October 2026**. Both queries specify publication years 2019–2025, English language, and document types article, conference paper, and book chapter. The exact queries and original versus curated record counts are documented in [`../documentation/search_strategy.md`](../documentation/search_strategy.md).
+
 ## Data curation
 
-OpenRefine was used to inspect and normalize author keywords, index keywords, affiliation strings, and whitespace in author fields. The keyword and affiliation fields were temporarily split for value-level inspection and then rejoined with semicolon separators, preserving one publication per row. Scopus author identifiers were retained. The curation procedure and limitations are recorded in `documentation/openrefine_cleaning.md`.
+OpenRefine was used to inspect and normalize author keywords, index keywords, affiliation strings, and whitespace in author fields. Multi-valued fields were temporarily split for value-level inspection and then rejoined with semicolon separators, preserving one publication per row. Scopus author identifiers were retained. See [`../documentation/openrefine_cleaning.md`](../documentation/openrefine_cleaning.md).
 
 ## Conversion and analysis
-
-The first R step is `scripts/01_import_data.R`. It reads the two OpenRefine CSV exports from `data/processed/` and converts them using `bibliometrix::convert2df(dbsource = "scopus", format = "csv")`. The converted Bibliometrix data frames are saved as RDS intermediates in `data/processed/bibliometrix/`.
-
-Scripts 02–04 assess data quality, compare the curated datasets, and export validation tables. Script 05 runs `biblioAnalysis()` on the converted data. Script 06 exports Bibliometrix summary tables, and Script 07 generates figures.
 
 Run the scripts from the project root in numerical order:
 
@@ -53,10 +47,32 @@ source("scripts/06_export_bibliometric_tables.R")
 source("scripts/07_generate_figures.R")
 ```
 
-## Software and dependencies
+Script 01 converts the curated CSV files using `bibliometrix::convert2df(dbsource = "scopus", format = "csv")`. Scripts 02–04 assess data quality and compare the datasets. Script 05 runs Bibliometrix analysis, Script 06 exports summary tables, and Script 07 generates figures.
 
-The workflow uses R, Bibliometrix, readr, dplyr, tidyr, ggplot2, here, Quarto, and renv. Restore the project environment with `renv::restore()`.
+## Software environment
+
+The project was developed using R 4.6.2 and Bibliometrix 5.6.0. Restore the package environment from the project root with:
+
+```r
+install.packages("renv") # if renv is not already installed
+renv::restore()
+```
+
+The lockfile is `renv.lock`. Operating-system and Quarto version details depend on the machine used to reproduce the project; record them in `../documentation/software_environment.md` when reproducing the workflow.
+
+## Render the website
+
+From the project root:
+
+```bash
+quarto render website
+quarto preview website
+```
 
 ## Data availability and licensing
 
-Scopus records may be subject to database licensing restrictions. Raw and curated bibliographic CSV files are excluded from version control by default. A reproducer must have authorized access to the data and follow the documented curation procedure.
+Scopus records may be subject to database licensing restrictions. Anyone reproducing the analysis must have authorized access to the data and comply with the applicable terms. Before publishing the repository publicly, verify that the raw exports, curated exports, and any record-level derived files may be redistributed. Git ignore rules do not remove files that have already been committed.
+
+## Reproducibility limitations
+
+The project documents the resulting OpenRefine curation, but the CSV files alone do not preserve every interactive clustering decision. Comprehensive manual title-and-abstract screening was not performed; no manual exclusion count or PRISMA flow is claimed. These limitations are documented in `../documentation/openrefine_cleaning.md` and `../documentation/screening_and_selection.md`.
